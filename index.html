@@ -9,7 +9,7 @@
 <p><button id="exportar-archidekt">Exportar Archidekt</button> <button id="exportar-liga">Exportar LigaMagic</button> <span id="status"></span></p>
 <h2 id="titulo"></h2><p id="total"></p><table><thead><tr><th>Código</th><th>Número</th><th>Nome</th><th>Foil</th><th>Preço ref.</th><th></th></tr></thead><tbody id="lista"></tbody></table>
 <script>
-const WORKER_URL=""; // preencher com a URL do Worker após criar (ver README)
+const WORKER_URL="https://registr-de-aberturas.dblenter.workers.dev/";
 let lista="diego", dados={diego:[],guilherme:[]}, base={};
 const $=id=>document.getElementById(id);
 async function carregar(){base=await(await fetch("dados/base-precos.json")).json();
