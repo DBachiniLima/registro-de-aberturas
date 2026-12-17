@@ -1,0 +1,184 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ajuda — Registro de aberturas</title>
+<style>:root{--bg:#f4f4f6;--surface:#fff;--text:#1c1e24;--dim:#6b7280;--border:#e2e4ea;--accent:#2f9e5f;--on-accent:#fff;--foil:#b97d10;--foil-bg:#fdf3dd;--danger:#c0392b;--radius:12px;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#14161a;--surface:#1e2128;--text:#eceef2;--dim:#9aa3b2;--border:#2c3038;--accent:#34b06a;--foil:#f5b83d;--foil-bg:#33290f;--danger:#e0655a}}
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;background:var(--bg);color:var(--text);margin:0 auto;padding:16px 16px 40px;max-width:1024px}
+h1{font-size:24px}h2{font-size:20px;font-weight:600}
+button,input,textarea,select{font:inherit;font-size:16px;min-height:44px;border-radius:8px}
+button{background:var(--surface);color:var(--text);border:1px solid var(--border);padding:8px 16px;font-weight:600;cursor:pointer}
+button:disabled{opacity:.6}
+input,textarea,select{background:var(--bg);color:var(--text);border:1px solid var(--border);padding:8px 12px}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--accent)}
+#numero{font-size:20px;font-weight:600}
+input[type=checkbox]{width:24px;height:24px;accent-color:var(--foil);vertical-align:middle}
+.aba{flex:1;padding:12px}
+.aba.ativa{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+body>div:first-of-type{display:flex;gap:8px;max-width:576px;margin:0 auto}
+#adicionar,#adicionar-varios{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-size:18px;padding:12px 16px}
+#exportar-archidekt,#exportar-liga{background:transparent;border-color:var(--accent);color:var(--accent)}
+#excluir{color:var(--danger);border-color:var(--danger);background:transparent}
+a{color:var(--accent);font-weight:600}
+table{width:100%;border-collapse:collapse;background:var(--surface);border-radius:var(--radius);box-shadow:0 1px 2px rgba(0,0,0,.05);overflow:hidden}
+td,th{border-bottom:1px solid var(--border);padding:12px 16px;text-align:left}
+td:nth-child(3){color:var(--dim);font-size:14px}
+button[data-remover]{border:none;background:none;color:var(--danger);font-size:14px;min-height:0;padding:4px 8px}
+#status{color:var(--dim)}
+#previa img{height:64px;border-radius:6px;vertical-align:middle;margin-right:8px}
+td img{height:40px;border-radius:4px;vertical-align:middle;margin-right:8px}
+.categoria{display:block;color:var(--dim);font-size:13px}
+p{background:var(--surface);border-radius:var(--radius);box-shadow:0 1px 2px rgba(0,0,0,.05);padding:16px;max-width:576px;margin:16px auto}
+#total{background:none;box-shadow:none;max-width:none;padding:0}
+
+.filtros{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--surface);border-radius:var(--radius);box-shadow:0 1px 2px rgba(0,0,0,.05);padding:12px 16px;margin:16px 0}
+.filtros label{display:flex;gap:6px;align-items:center;color:var(--dim);font-size:14px}
+.filtros input[type=number]{width:90px}
+th button{border:none;background:none;color:inherit;font-weight:700;min-height:0;padding:0;cursor:pointer}
+th button .dir{color:var(--accent)}
+
+@media(max-width:640px){
+body{padding:12px 12px 32px}
+h1{font-size:21px}h2{font-size:17px;overflow-wrap:anywhere}
+p{max-width:none;padding:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+p label{display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-width:0;max-width:100%}
+input,textarea,select{max-width:100%;min-width:0}
+textarea{flex:1 1 100%;width:100%}
+#link-colecao{flex:1 1 100%;width:100%}
+#previa{flex:1 1 100%}
+.aba{padding:10px 6px;font-size:14px}
+button{padding:8px 12px}
+.filtros{padding:12px}
+.filtros label{flex:1 1 140px}
+.filtros input,.filtros select{flex:1;min-width:0}
+.filtros input[type=number]{width:auto}
+table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+thead,tbody{display:table;width:100%;min-width:340px}
+td,th{padding:8px 6px;font-size:14px}
+td:nth-child(3){font-size:13px;overflow-wrap:anywhere}
+th button{font-size:13px;white-space:nowrap}
+td img{height:28px;margin-right:4px}
+button[data-remover]{padding:4px 2px}
+#arquivadas{flex:1 1 100%;width:100%}
+}
+
+@media(max-width:640px){
+html,body{overflow-x:hidden;max-width:100vw}
+*{max-width:100%}
+p>*{min-width:0}
+p label{flex:1 1 auto}
+textarea,#link-colecao{width:100%!important;flex:1 1 100%}
+label:has(#link-colecao){flex:1 1 100%}
+#codigo,#numero{width:90px}
+#bulk{cols:auto}
+p a{flex:1 1 100%}
+.filtros>*{min-width:0}
+table{max-width:100%}
+}
+
+.topo{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.topo h1{margin:0 0 16px;min-width:0;overflow-wrap:anywhere}
+.menu{position:relative;flex:0 0 auto}
+.menu-botao{min-width:44px}
+.menu-lista{position:absolute;right:0;top:calc(100% + 6px);z-index:20;display:none;min-width:220px;max-width:calc(100vw - 24px);background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:0 8px 24px rgba(0,0,0,.18);padding:6px}
+.menu-lista.aberta{display:block}
+.menu-lista a{display:block;padding:12px;border-radius:8px;text-decoration:none}
+.menu-lista a:hover,.menu-lista a:focus{background:var(--bg)}
+.menu-lista a[aria-current="page"]{background:var(--accent);color:var(--on-accent)}
+
+.ajuda{max-width:760px;margin:0 auto}
+.ajuda section{background:var(--surface);border-radius:var(--radius);box-shadow:0 1px 2px rgba(0,0,0,.05);padding:16px 20px;margin:16px 0}
+.ajuda h2{margin-top:0}
+.ajuda p{background:none;box-shadow:none;max-width:none;margin:10px 0;padding:0}
+.ajuda li{margin:6px 0;line-height:1.5}
+.ajuda p,.ajuda li{line-height:1.55;overflow-wrap:anywhere}
+.indice a{display:block;padding:8px 0}
+@media(max-width:640px){.ajuda section{padding:12px 14px}.ajuda p{display:block}}
+</style></head>
+<body><header class="topo"><h1>Ajuda</h1><div class="menu"><button type="button" class="menu-botao" id="menu-botao" aria-haspopup="true" aria-expanded="false" aria-controls="menu-lista">☰ Menu</button><nav class="menu-lista" id="menu-lista" aria-label="Páginas do site"><a href="index.html">Registro de aberturas</a><a href="arquivadas.html">Listas arquivadas</a><a href="ajuda.html" aria-current="page">Ajuda</a></nav></div></header>
+<main class="ajuda">
+<section class="indice"><h2>Nesta página</h2>
+<a href="#senha">Senha de acesso</a><a href="#abas">As abas do Diego e do Guilherme</a>
+<a href="#adicionar">Adicionar cartas</a><a href="#scryfall">Coleção nova e dados do Scryfall</a>
+<a href="#exportar">Exportar para Archidekt e LigaMagic</a><a href="#precos">Buscar os preços na LigaMagic</a>
+<a href="#arquivar">Arquivar e começar outra lista</a><a href="#arquivadas">Consultar e excluir listas arquivadas</a>
+<a href="#organizar">Ordenar e filtrar</a><a href="#salvamento">Como o salvamento funciona</a>
+<a href="#problemas">Se alguma coisa der errado</a></section>
+
+<section id="senha"><h2>Senha de acesso</h2>
+<p>Ao abrir o Registro de aberturas ou as Listas arquivadas, o site pede a senha antes de mostrar as listas. É a mesma senha para o Diego e para o Guilherme, combinada entre vocês.</p>
+<p>Depois de digitada, a senha fica guardada só na sessão daquele navegador, para não pedir a cada salvamento. Ao fechar o navegador, ela pode ser pedida de novo. Esta página de ajuda abre sem senha, porque aqui não há lista nenhuma.</p>
+<p>Se a senha estiver errada, o site avisa, não salva nada e pede a senha de novo na próxima tentativa. Confira maiúsculas, minúsculas e espaços sobrando no começo ou no fim.</p></section>
+
+<section id="abas"><h2>As abas do Diego e do Guilherme</h2>
+<p>Na página principal há duas abas: <strong>O que o Diego abriu</strong> e <strong>O que o Guilherme abriu</strong>. Antes de adicionar, remover, exportar ou arquivar, confira qual aba está verde: é nela que a ação acontece.</p>
+<p>Trocar de aba não apaga nada. Cada lista tem suas cartas, sua quantidade e seu total de referência.</p></section>
+
+<section id="adicionar"><h2>Adicionar cartas</h2>
+<h3>Uma carta de cada vez</h3>
+<ol><li>Escolha a aba da pessoa certa.</li>
+<li>Digite o <strong>Código</strong> do conjunto, por exemplo FRA. O campo sugere códigos conhecidos.</li>
+<li>Digite o <strong>Número</strong> da carta dentro do conjunto. O site mostra uma prévia com imagem, nome, categoria e raridade, para conferir se é a carta certa.</li>
+<li>Marque <strong>Foil</strong> somente se a carta física for foil.</li>
+<li>Clique em <strong>Adicionar</strong>. A carta entra na tabela e o site salva sozinho.</li></ol>
+<p>Se a mesma carta sair repetida, adicione de novo: cada cópia vira uma linha. Para tirar uma cópia, use <strong>Remover</strong> na linha dela.</p>
+<h3>Várias cartas de uma vez</h3>
+<p>No campo de vários números, digite os números separados por espaço, vírgula ou ponto e vírgula, por exemplo <strong>41 42 45-48</strong>. O trecho 45-48 entra como 45, 46, 47 e 48. Todos usam o código que estiver no campo Código e a marcação de Foil daquele momento; se houver foil e não foil misturados, faça em duas rodadas.</p></section>
+
+<section id="scryfall"><h2>Coleção nova e dados do Scryfall</h2>
+<p>Quando aparece uma coleção nova, não é preciso coletar os dados dela à mão. Ao digitar código e número, o site busca a carta no Scryfall e traz nome, imagem, raridade e a versão da impressão.</p>
+<p>É daí que sai a <strong>categoria</strong> mostrada embaixo do nome, como arte estendida, showcase, sem borda, arte completa, etched, pré-lançamento e japonesa, quando a impressão daquele número tem essa característica. Carta comum, sem tratamento especial, não ganha categoria inventada.</p>
+<p>Confira sempre a prévia antes de adicionar, principalmente em versões especiais: o número é o que separa uma versão da outra. O Scryfall identifica a carta; ele não define o preço. Preço vem da LigaMagic, como explicado abaixo.</p></section>
+
+<section id="exportar"><h2>Exportar para Archidekt e LigaMagic</h2>
+<p>Os botões <strong>Exportar Archidekt</strong> e <strong>Exportar LigaMagic</strong> baixam um arquivo com a lista da aba aberta, já com código, número e marcação de foil.</p>
+<ul><li><strong>Archidekt:</strong> arquivo de texto para importar a lista lá.</li>
+<li><strong>LigaMagic:</strong> arquivo CSV para importar como coleção na LigaMagic. A categoria da carta vai no campo de comentário, para ajudar a reconhecer a versão.</li></ul>
+<p>Exportar não altera nem apaga a lista do site.</p></section>
+
+<section id="precos"><h2>Buscar os preços na LigaMagic</h2>
+<p>A ordem combinada é esta:</p>
+<ol><li>Adicionem as cartas aqui no site, com os dados vindos do Scryfall.</li>
+<li>Exportem para a LigaMagic e importem o arquivo numa coleção lá.</li>
+<li>Abram essa coleção na LigaMagic e copiem o link dela.</li>
+<li>Colem o link no campo <strong>Link da coleção da LigaMagic</strong>, aqui no site.</li>
+<li>Cliquem em <strong>Buscar preços da coleção</strong>.</li></ol>
+<p>O site lê a coleção adicionada e casa cada carta com a versão exata: código, número, categoria e foil. Assim, o preço da foil vem da linha foil da coleção, e não do preço da versão comum. O link fica salvo junto das listas.</p>
+<p>Se houver duas versões com o mesmo nome e o site não conseguir saber com segurança qual é qual, ele não chuta: aquela carta fica sem preço novo e o aviso conta quantas ficaram ambíguas. Melhor sem preço do que com o preço da versão errada.</p>
+<p>A LigaMagic às vezes bloqueia leitura automática. Se isso acontecer, o site avisa, salva o link e não altera preço nenhum. Nesse caso, tentem de novo mais tarde; enquanto isso, as listas continuam utilizáveis e os preços antigos permanecem.</p>
+<p>Os valores são referência pelo menor preço da coleção adicionada. Carta sem preço aparece com traço e não entra no total.</p></section>
+
+<section id="arquivar"><h2>Arquivar e começar outra lista</h2>
+<p>O botão <strong>Arquivar lista e começar outra</strong> guarda a lista da aba aberta e deixa aquela aba vazia para a próxima abertura.</p>
+<ul><li>Arquiva <strong>só a aba ativa</strong>: arquivar a do Diego não mexe na do Guilherme, e o contrário também.</li>
+<li>O site pede um nome para a lista arquivada e confirma antes de fazer.</li>
+<li>Junto ficam guardados <strong>quem fez</strong> a lista e a <strong>data</strong> do arquivamento.</li>
+<li>A lista atual só é limpa depois que o salvamento confirma. Se salvar falhar, nada é apagado e o site avisa.</li></ul></section>
+
+<section id="arquivadas"><h2>Consultar e excluir listas arquivadas</h2>
+<p>Na página <a href="arquivadas.html">Listas arquivadas</a>, escolha a lista no seletor, que mostra nome, quem fez e data, e clique em <strong>Ver arquivada</strong>. Ela abre somente para consulta: dá para ordenar e filtrar, mas não adicionar nem remover cartas.</p>
+<p>Para apagar uma arquivada, selecione-a e clique em <strong>Excluir arquivada</strong>. O site pede confirmação, porque excluir não tem volta. A exclusão só vale depois de salvar; se o salvamento falhar, a lista continua lá.</p></section>
+
+<section id="organizar"><h2>Ordenar e filtrar</h2>
+<p>Clicando no cabeçalho de uma coluna, a tabela ordena por <strong>código, número, nome, foil ou preço</strong>. Clicar de novo na mesma coluna inverte a ordem. A seta mostra a coluna e a direção atuais. Por padrão, a ordem é código e depois número; carta sem preço vai para o fim ao ordenar por preço.</p>
+<p>Acima da tabela ficam os filtros: <strong>Buscar</strong> por nome, código, número ou categoria, sem precisar de acento; <strong>Foil</strong>, para ver só foil ou só não foil; e <strong>Preço de–até</strong>, para uma faixa de valores. Com filtro ativo, a linha do total mostra também quantas cartas estão aparecendo e o valor delas. <strong>Limpar filtros</strong> volta a mostrar tudo.</p>
+<p>Ordenar e filtrar é só exibição: não muda os dados salvos, e Remover continua removendo a carta certa mesmo com a tabela ordenada ou filtrada.</p></section>
+
+<section id="salvamento"><h2>Como o salvamento funciona</h2>
+<p>Não há botão de salvar: adicionar, remover, arquivar, excluir arquivada e buscar preços salvam automaticamente. As listas ficam guardadas num arquivo do GitHub, e quem grava é um serviço intermediário, o Worker do Cloudflare, que confere a senha antes de aceitar qualquer gravação.</p>
+<p>Quando dá certo, aparece o aviso <strong>Salvo no GitHub</strong>. Se esse aviso não aparecer, não considere salvo. Como os dois usam o mesmo arquivo, evitem mexer nas listas ao mesmo tempo; se um estiver adicionando, o outro espera o aviso de salvado e recarrega a página antes de continuar.</p></section>
+
+<section id="problemas"><h2>Se alguma coisa der errado</h2>
+<ul>
+<li><strong>Senha errada:</strong> nada foi salvo. Tente de novo e digite a senha combinada, conferindo maiúsculas e espaços.</li>
+<li><strong>Erro ao salvar:</strong> nada foi alterado no GitHub. Confira a conexão e repita a ação; no arquivar e no excluir, a lista não é apagada se o salvamento falhar.</li>
+<li><strong>Lista não atualizou na tela:</strong> recarregue a página. Os dados são buscados frescos a cada abertura, sem cópia velha.</li>
+<li><strong>Carta sem nome ou sem prévia:</strong> confira código e número. Se o conjunto for muito novo, o Scryfall pode ainda não ter a carta; tente de novo depois.</li>
+<li><strong>Preço não veio:</strong> confira se o link é o da coleção certa na LigaMagic e se a carta está importada lá, na versão e no foil certos. Se a LigaMagic bloquear a leitura, o site avisa e mantém os preços como estavam.</li>
+<li><strong>Adicionou na aba errada:</strong> remova da aba errada e adicione na certa. Cada ação vale para a aba verde.</li>
+</ul></section>
+</main>
+<script>
+const menuBotao=document.getElementById("menu-botao"),menuLista=document.getElementById("menu-lista");
+function fecharMenu(){menuLista.classList.remove("aberta");menuBotao.setAttribute("aria-expanded","false")}
+menuBotao.onclick=e=>{e.stopPropagation();const aberta=menuLista.classList.toggle("aberta");menuBotao.setAttribute("aria-expanded",String(aberta))};
+document.addEventListener("click",e=>{if(!e.target.closest(".menu"))fecharMenu()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){fecharMenu();menuBotao.focus()}});
+</script></body></html>

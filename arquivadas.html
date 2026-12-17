@@ -22,6 +22,8 @@ td,th{border-bottom:1px solid var(--border);padding:12px 16px;text-align:left}
 td:nth-child(3){color:var(--dim);font-size:14px}
 button[data-remover]{border:none;background:none;color:var(--danger);font-size:14px;min-height:0;padding:4px 8px}
 #status{color:var(--dim)}
+td img{height:40px;border-radius:4px;vertical-align:middle;margin-right:8px}
+.categoria{display:block;color:var(--dim);font-size:13px}
 p{background:var(--surface);border-radius:var(--radius);box-shadow:0 1px 2px rgba(0,0,0,.05);padding:16px;max-width:576px;margin:16px auto}
 #total{background:none;box-shadow:none;max-width:none;padding:0}
 
@@ -69,27 +71,44 @@ p a{flex:1 1 100%}
 .filtros>*{min-width:0}
 table{max-width:100%}
 }
+
+.topo{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.topo h1{margin:0 0 16px;min-width:0;overflow-wrap:anywhere}
+.menu{position:relative;flex:0 0 auto}
+.menu-botao{min-width:44px}
+.menu-lista{position:absolute;right:0;top:calc(100% + 6px);z-index:20;display:none;min-width:220px;max-width:calc(100vw - 24px);background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:0 8px 24px rgba(0,0,0,.18);padding:6px}
+.menu-lista.aberta{display:block}
+.menu-lista a{display:block;padding:12px;border-radius:8px;text-decoration:none}
+.menu-lista a:hover,.menu-lista a:focus{background:var(--bg)}
+.menu-lista a[aria-current="page"]{background:var(--accent);color:var(--on-accent)}
 </style></head>
-<body><h1>Listas arquivadas</h1>
+<body><header class="topo"><h1>Listas arquivadas</h1><div class="menu"><button type="button" class="menu-botao" id="menu-botao" aria-haspopup="true" aria-expanded="false" aria-controls="menu-lista">☰ Menu</button><nav class="menu-lista" id="menu-lista" aria-label="Páginas do site"><a href="index.html">Registro de aberturas</a><a href="arquivadas.html" aria-current="page">Listas arquivadas</a><a href="ajuda.html">Ajuda</a></nav></div></header>
 <p><a href="index.html">Voltar à lista atual</a> <span id="status"></span></p>
 <p><label>Lista arquivada <select id="arquivadas"><option value="">— nenhuma selecionada —</option></select></label>
 <button id="ver">Ver arquivada</button> <button id="excluir">Excluir arquivada</button></p>
 <div><button class="aba ativa" id="aba-diego">O que o Diego abriu</button> <button class="aba" id="aba-guilherme">O que o Guilherme abriu</button></div>
-<h2 id="titulo"></h2><p id="total"></p><div class="filtros"><label>Buscar <input id="f-busca" type="search" placeholder="nome ou código" size="18"></label>
+<h2 id="titulo"></h2><p id="total"></p><div class="filtros"><label>Buscar <input id="f-busca" type="search" placeholder="nome, código ou categoria" size="18"></label>
 <label>Foil <select id="f-foil"><option value="todos">Todos</option><option value="foil">Só foil</option><option value="nao-foil">Só não foil</option></select></label>
 <label>Preço de <input id="f-preco-min" type="number" min="0" step="0.01" placeholder="mín."></label>
 <label>até <input id="f-preco-max" type="number" min="0" step="0.01" placeholder="máx."></label>
 <button id="f-limpar" type="button">Limpar filtros</button></div>
 <table><thead><tr><th><button type="button" data-ordenar="codigo">Código <span class="dir" data-dir="codigo"></span></button></th><th><button type="button" data-ordenar="numero">Número <span class="dir" data-dir="numero"></span></button></th><th><button type="button" data-ordenar="nome">Nome <span class="dir" data-dir="nome"></span></button></th><th><button type="button" data-ordenar="foil">Foil <span class="dir" data-dir="foil"></span></button></th><th><button type="button" data-ordenar="preco">Preço ref. <span class="dir" data-dir="preco"></span></button></th></tr></thead><tbody id="lista"></tbody></table>
 <script>
+const menuBotao=document.getElementById("menu-botao"),menuLista=document.getElementById("menu-lista");
+function fecharMenu(){menuLista.classList.remove("aberta");menuBotao.setAttribute("aria-expanded","false")}
+menuBotao.onclick=e=>{e.stopPropagation();const aberta=menuLista.classList.toggle("aberta");menuBotao.setAttribute("aria-expanded",String(aberta))};
+document.addEventListener("click",e=>{if(!e.target.closest(".menu"))fecharMenu()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){fecharMenu();menuBotao.focus()}});
+
 const WORKER_URL="https://registr-de-aberturas.dblenter.workers.dev/";
 let lista="diego", dados={diego:[],guilherme:[],arquivadas:[]}, vendo=null;
 const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function pedirSenha(){let senha=sessionStorage.getItem("senha");if(!senha){senha=prompt("Senha de acesso");if(senha)sessionStorage.setItem("senha",senha)}return senha}
 async function carregar(){if(!pedirSenha()){$("status").textContent="Senha não informada: listas não carregadas.";return}try{dados=await(await fetch("dados/listas.json?t="+Date.now(),{cache:"no-store"})).json()}catch(e){}
  dados.arquivadas=dados.arquivadas||[];atualizar();render();}
 function atualizar(){$("arquivadas").innerHTML='<option value="">— nenhuma selecionada —</option>'+
- dados.arquivadas.map((a,i)=>`<option value="${i}">${a.nome} — ${a.autor||(a.autores||[]).join(" e ")} (${a.data})</option>`).join("");
+ dados.arquivadas.map((a,i)=>`<option value="${i}">${esc(a.nome)} — ${esc(a.autor||(a.autores||[]).join(" e "))} (${esc(a.data)})</option>`).join("");
  if(!dados.arquivadas.length)$("status").textContent="Nenhuma lista arquivada ainda.";}
 async function salvar(payload){$("status").textContent="Salvando…";
  let senha=pedirSenha();if(!senha){$("status").textContent="Senha não informada: nada foi salvo.";return false}
@@ -109,7 +128,7 @@ function comparar(a,b,campo){
  if(campo==="codigo")r=String(a.codigo).localeCompare(String(b.codigo));
  else if(campo==="numero"){const na=parseFloat(a.numero),nb=parseFloat(b.numero);
   r=(!isNaN(na)&&!isNaN(nb)&&na!==nb)?na-nb:String(a.numero).localeCompare(String(b.numero),undefined,{numeric:true});}
- else if(campo==="nome")r=String(a.nome||"").localeCompare(String(b.nome||""),"pt-BR");
+ else if(campo==="nome")r=String(a.nome||"").localeCompare(String(b.nome||""),"pt-BR")||String(a.categoria||"").localeCompare(String(b.categoria||""),"pt-BR");
  else if(campo==="foil")r=(a.foil?0:1)-(b.foil?0:1);
  if(r)return r*ordem.dir;
  r=String(a.codigo).localeCompare(String(b.codigo));if(r)return r;
@@ -120,7 +139,7 @@ function aplicarFiltros(itens){
  const min=$("f-preco-min").value===""?null:parseFloat($("f-preco-min").value);
  const max=$("f-preco-max").value===""?null:parseFloat($("f-preco-max").value);
  return itens.filter(i=>{
-  if(busca&&!semAcento(i.nome+" "+i.codigo+" "+i.numero).includes(busca))return false;
+  if(busca&&!semAcento(i.nome+" "+i.codigo+" "+i.numero+" "+(i.categoria||"")).includes(busca))return false;
   if(foil==="foil"&&!i.foil)return false;
   if(foil==="nao-foil"&&i.foil)return false;
   if(min!=null&&(i.preco==null||i.preco<min))return false;
@@ -144,7 +163,7 @@ function render(){$("aba-diego").classList.toggle("ativa",lista==="diego");$("ab
  const itens=vendo.itens||vendo[lista]||[],total=itens.reduce((s,i)=>s+(i.preco||0),0);
  const visiveis=ordenarEFiltrar(itens),totalVis=visiveis.reduce((s,i)=>s+(i.preco||0),0);
  $("total").textContent=itens.length+" cartas · total de referência R$ "+total.toFixed(2).replace(".",",")+(visiveis.length!==itens.length?" · mostrando "+visiveis.length+" (R$ "+totalVis.toFixed(2).replace(".",",")+")":"");
- $("lista").innerHTML=visiveis.map(i=>`<tr><td>${i.codigo}</td><td>${i.numero}</td><td>${i.nome}</td><td>${i.foil?"Foil":""}</td><td>${i.preco==null?"—":"R$ "+i.preco.toFixed(2).replace(".",",")}</td></tr>`).join("");}
+ $("lista").innerHTML=visiveis.map(i=>`<tr><td>${esc(i.codigo)}</td><td>${esc(i.numero)}</td><td>${i.imagem?`<img src="${esc(i.imagem)}" alt="">`:""}${esc(i.nome)}${i.categoria?`<span class="categoria">${esc(i.categoria)}</span>`:""}</td><td>${i.foil?"Foil":""}</td><td>${i.preco==null?"—":"R$ "+i.preco.toFixed(2).replace(".",",")}</td></tr>`).join("");}
 $("aba-diego").onclick=()=>{lista="diego";render()};
 $("aba-guilherme").onclick=()=>{lista="guilherme";render()};
 $("ver").onclick=()=>{const i=$("arquivadas").value;if(i==="")return;vendo=dados.arquivadas[+i];if(vendo.lista)lista=vendo.lista;render();};

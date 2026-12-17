@@ -24,6 +24,7 @@ button[data-remover]{border:none;background:none;color:var(--danger);font-size:1
 #status{color:var(--dim)}
 #previa img{height:64px;border-radius:6px;vertical-align:middle;margin-right:8px}
 td img{height:40px;border-radius:4px;vertical-align:middle;margin-right:8px}
+.categoria{display:block;color:var(--dim);font-size:13px}
 p{background:var(--surface);border-radius:var(--radius);box-shadow:0 1px 2px rgba(0,0,0,.05);padding:16px;max-width:576px;margin:16px auto}
 #total{background:none;box-shadow:none;max-width:none;padding:0}
 
@@ -71,8 +72,18 @@ p a{flex:1 1 100%}
 .filtros>*{min-width:0}
 table{max-width:100%}
 }
+
+.topo{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.topo h1{margin:0 0 16px;min-width:0;overflow-wrap:anywhere}
+.menu{position:relative;flex:0 0 auto}
+.menu-botao{min-width:44px}
+.menu-lista{position:absolute;right:0;top:calc(100% + 6px);z-index:20;display:none;min-width:220px;max-width:calc(100vw - 24px);background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:0 8px 24px rgba(0,0,0,.18);padding:6px}
+.menu-lista.aberta{display:block}
+.menu-lista a{display:block;padding:12px;border-radius:8px;text-decoration:none}
+.menu-lista a:hover,.menu-lista a:focus{background:var(--bg)}
+.menu-lista a[aria-current="page"]{background:var(--accent);color:var(--on-accent)}
 </style></head>
-<body><h1>Registro de aberturas</h1>
+<body><header class="topo"><h1>Registro de aberturas</h1><div class="menu"><button type="button" class="menu-botao" id="menu-botao" aria-haspopup="true" aria-expanded="false" aria-controls="menu-lista">☰ Menu</button><nav class="menu-lista" id="menu-lista" aria-label="Páginas do site"><a href="index.html" aria-current="page">Registro de aberturas</a><a href="arquivadas.html">Listas arquivadas</a><a href="ajuda.html">Ajuda</a></nav></div></header>
 <div><button class="aba ativa" id="aba-diego">O que o Diego abriu</button> <button class="aba" id="aba-guilherme">O que o Guilherme abriu</button></div>
 <p><label>Código <input id="codigo" list="codigos" value="FRA" size="8"></label><datalist id="codigos"></datalist>
 <label>Número <input id="numero" size="8"></label> <span id="previa"></span>
@@ -81,16 +92,24 @@ table{max-width:100%}
 <p><button id="exportar-archidekt">Exportar Archidekt</button> <button id="exportar-liga">Exportar LigaMagic</button> <span id="status"></span></p>
 <p><label>Link da coleção da LigaMagic <input id="link-colecao" size="40" placeholder="https://www.ligamagic.com.br/?view=colecao/colecao&id=..."></label> <button id="buscar-precos">Buscar preços da coleção</button></p>
 <p><button id="arquivar">Arquivar lista e começar outra</button> <a href="arquivadas.html">Listas arquivadas</a></p>
-<h2 id="titulo"></h2><p id="total"></p><div class="filtros"><label>Buscar <input id="f-busca" type="search" placeholder="nome ou código" size="18"></label>
+<h2 id="titulo"></h2><p id="total"></p><div class="filtros"><label>Buscar <input id="f-busca" type="search" placeholder="nome, código ou categoria" size="18"></label>
 <label>Foil <select id="f-foil"><option value="todos">Todos</option><option value="foil">Só foil</option><option value="nao-foil">Só não foil</option></select></label>
 <label>Preço de <input id="f-preco-min" type="number" min="0" step="0.01" placeholder="mín."></label>
 <label>até <input id="f-preco-max" type="number" min="0" step="0.01" placeholder="máx."></label>
 <button id="f-limpar" type="button">Limpar filtros</button></div>
 <table><thead><tr><th><button type="button" data-ordenar="codigo">Código <span class="dir" data-dir="codigo"></span></button></th><th><button type="button" data-ordenar="numero">Número <span class="dir" data-dir="numero"></span></button></th><th><button type="button" data-ordenar="nome">Nome <span class="dir" data-dir="nome"></span></button></th><th><button type="button" data-ordenar="foil">Foil <span class="dir" data-dir="foil"></span></button></th><th><button type="button" data-ordenar="preco">Preço ref. <span class="dir" data-dir="preco"></span></button></th><th></th></tr></thead><tbody id="lista"></tbody></table>
 <script>
+const menuBotao=document.getElementById("menu-botao"),menuLista=document.getElementById("menu-lista");
+function fecharMenu(){menuLista.classList.remove("aberta");menuBotao.setAttribute("aria-expanded","false")}
+menuBotao.onclick=e=>{e.stopPropagation();const aberta=menuLista.classList.toggle("aberta");menuBotao.setAttribute("aria-expanded",String(aberta))};
+document.addEventListener("click",e=>{if(!e.target.closest(".menu"))fecharMenu()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){fecharMenu();menuBotao.focus()}});
+
 const WORKER_URL="https://registr-de-aberturas.dblenter.workers.dev/";
 let lista="diego", dados={diego:[],guilherme:[],arquivadas:[]}, base={}, vendo=null;
 const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const semAcento=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
 function pedirSenha(){let senha=sessionStorage.getItem("senha");if(!senha){senha=prompt("Senha de acesso");if(senha)sessionStorage.setItem("senha",senha)}return senha}
 async function carregar(){if(!pedirSenha()){$("status").textContent="Senha não informada: listas não carregadas.";return}base=await(await fetch("dados/base-precos.json?t="+Date.now(),{cache:"no-store"})).json();
  try{dados=await(await fetch("dados/listas.json?t="+Date.now(),{cache:"no-store"})).json()}catch(e){}
@@ -107,34 +126,96 @@ async function carregar(){if(!pedirSenha()){$("status").textContent="Senha não 
     localStorage.setItem("conjuntos-scryfall",JSON.stringify({quando:Date.now(),codigos:conjuntos}))}}
  }catch(e){}}
 function chave(){return $("codigo").value.trim().toUpperCase()+" "+$("numero").value.trim()}
-// Scryfall identifica a carta (nome, raridade, cores, imagem) de coleção nova;
-// preço continua vindo da LigaMagic. Resultado fica em dados.scryfall, salvo no GitHub junto das listas.
+// Scryfall identifica a carta (nome, raridade, cores, imagem) e a versão dela
+// (arte estendida, showcase, sem borda etc., a "categoria" da LigaMagic) de
+// coleção nova; preço continua vindo da LigaMagic. Resultado, com os campos
+// brutos do Scryfall junto do rótulo, fica em dados.scryfall, salvo no GitHub
+// junto das listas.
+function rotuloPromo(tipo){
+ const mapa={prerelease:"Pré-lançamento",datestamped:"Carimbada com data",buyabox:"Buy-a-Box",
+  promopack:"Promo Pack",bundle:"Bundle",giftbox:"Gift Box",boxtopper:"Box Topper",
+  collectorpack:"Collector Pack",fnm:"FNM",judgegift:"Judge Gift",gameday:"Game Day",
+  release:"Release",convention:"Convention",grandprix:"Grand Prix",storechampionship:"Store Championship",
+  planeswalkerdeck:"Planeswalker Deck",starterdeck:"Starter Deck",intropack:"Intro Pack",
+  themepack:"Theme Pack",beginnerbox:"Beginner Box",godzillaseries:"Godzilla Series"};
+ return mapa[tipo]||String(tipo).replace(/[^a-z0-9]+/gi," ").trim().replace(/\b\w/g,c=>c.toUpperCase());}
+// Rótulo em pt-BR só a partir de sinal real do Scryfall; sem sinal, sem categoria
+// (carta base não ganha rótulo inventado). "boosterfun" é o guarda-chuva das
+// versões especiais, não uma categoria da LigaMagic, então fica de fora.
+function derivarCategoria(c){
+ const partes=[],add=x=>{if(x&&!partes.some(p=>semAcento(p)===semAcento(x)))partes.push(x)};
+ const efeitos=Array.isArray(c.frame_effects)?c.frame_effects:[];
+ const acabamentos=Array.isArray(c.finishes)?c.finishes:[];
+ if(efeitos.includes("extendedart"))add("Arte estendida");
+ if(efeitos.includes("showcase"))add("Showcase");
+ if(efeitos.includes("shatteredglass"))add("Shattered Glass");
+ if(efeitos.includes("inverted"))add("Invertida");
+ if(efeitos.includes("etched")||acabamentos.includes("etched"))add("Etched");
+ if(c.border_color==="borderless")add("Sem borda");
+ else if(c.border_color==="silver")add("Borda prateada");
+ else if(c.border_color==="gold")add("Borda dourada");
+ if(c.full_art)add("Arte completa");
+ if(c.textless)add("Sem texto");
+ // Japonesa só quando o Scryfall marca lang "ja" nesta impressão; a busca por
+ // código+número devolve a impressão daquele número, então showcase japonês
+ // com número próprio aparece aqui, mas lang sozinho não prova a cópia física.
+ const idiomas={ja:"Japonesa",ph:"Phyrexiana",qya:"Quenya",san:"Sânscrito",grc:"Grego antigo"};
+ if(idiomas[c.lang])add(idiomas[c.lang]);
+ const promos=(Array.isArray(c.promo_types)?c.promo_types:[]).filter(t=>t!=="boosterfun");
+ promos.forEach(t=>add(rotuloPromo(t)));
+ if(c.promo&&!promos.length)add("Promo");
+ if(c.layout==="art_series"||c.set_type==="art_series")add("Art Card");
+ else if(c.layout==="token"||c.layout==="double_faced_token")add("Token");
+ else if(c.layout==="emblem")add("Emblema");
+ if(c.set_type==="memorabilia")add("Memorabilia");
+ if(c.variation&&!partes.length)add("Variação");
+ return partes.join(" · ");}
+const CAMPOS_SCRYFALL=["id","collector_number","lang","border_color","frame_effects","finishes","promo","promo_types","full_art","textless","variation","set_type","layout","categoria"];
+// Cache gravado antes desta correção (só nome/raridade/cores/conjunto/imagem)
+// não é completo: a próxima busca refaz e mescla, em vez de tratá-lo como final.
+function cacheCompleto(info){
+ return !!info&&CAMPOS_SCRYFALL.every(k=>Object.prototype.hasOwnProperty.call(info,k));}
+function infoDoScryfall(c){
+ const img=(c.image_uris||(c.card_faces&&c.card_faces[0].image_uris)||{}).small||"";
+ return {nome:c.name||"",raridade:c.rarity||"",cores:(c.colors||c.color_identity||[]).join(""),
+  conjunto:c.set_name||"",imagem:img,
+  id:c.id||"",collector_number:c.collector_number||"",lang:c.lang||"",
+  border_color:c.border_color||"",
+  frame_effects:Array.isArray(c.frame_effects)?[...c.frame_effects]:[],
+  finishes:Array.isArray(c.finishes)?[...c.finishes]:[],
+  promo:!!c.promo,promo_types:Array.isArray(c.promo_types)?[...c.promo_types]:[],
+  full_art:!!c.full_art,textless:!!c.textless,variation:!!c.variation,
+  set_type:c.set_type||"",layout:c.layout||"",categoria:derivarCategoria(c)};}
 const buscando={};
 async function buscarScryfall(codigo,numero){
- const k=codigo+" "+numero;
- if(dados.scryfall[k])return dados.scryfall[k];
+ const k=codigo+" "+numero,antigo=dados.scryfall[k];
+ if(cacheCompleto(antigo))return antigo;
  if(buscando[k])return buscando[k];
  buscando[k]=(async()=>{
   try{const r=await fetch("https://api.scryfall.com/cards/"+encodeURIComponent(codigo.toLowerCase())+"/"+encodeURIComponent(numero),{headers:{Accept:"application/json"}});
-   if(!r.ok)return null;
-   const c=await r.json();
-   const img=(c.image_uris||(c.card_faces&&c.card_faces[0].image_uris)||{}).small||"";
-   const info={nome:c.name,raridade:c.rarity||"",cores:(c.colors||c.color_identity||[]).join(""),conjunto:c.set_name||"",imagem:img};
-   dados.scryfall[k]=info;return info;
-  }catch(e){return null}finally{delete buscando[k]}
+   if(!r.ok)return antigo||null;
+   const info=infoDoScryfall(await r.json());
+   const mesclado={...(antigo||{}),...info,
+    nome:info.nome||(antigo&&antigo.nome)||"",
+    imagem:info.imagem||(antigo&&antigo.imagem)||""};
+   dados.scryfall[k]=mesclado;return mesclado;
+  }catch(e){return antigo||null}finally{delete buscando[k]}
  })();
  return buscando[k];}
 let previaTimer=null;
 function previa(){const k=chave(),b=base[k],cache=dados.scryfall[k];
- const mostrar=info=>{$("previa").innerHTML=info?((info.imagem?`<img src="${info.imagem}" alt="">`:"")+info.nome+(info.raridade?" · "+info.raridade:"")):""};
- if(b){$("previa").textContent=b.nome;return}
- if(cache){mostrar(cache);return}
- $("previa").textContent="";
+ const codigo=$("codigo").value.trim().toUpperCase(),numero=$("numero").value.trim();
+ const mostrar=info=>{$("previa").innerHTML=info?((info.imagem?`<img src="${esc(info.imagem)}" alt="">`:"")+esc(info.nome)+(info.categoria?" · "+esc(info.categoria):"")+(info.raridade?" · "+esc(info.raridade):"")):""};
+ const mostrarBase=info=>{$("previa").textContent=b.nome+(info&&info.categoria?" · "+info.categoria:"")};
  clearTimeout(previaTimer);
- const [codigo,numero]=k.split(" ");
- if(!codigo||!numero)return;
+ if(!codigo||!numero){$("previa").textContent="";return}
+ if(cacheCompleto(cache)){if(b)mostrarBase(cache);else mostrar(cache);return}
+ // Sem cache completo, mostra o que já sabe e completa no Scryfall (inclusive
+ // carta da base local, para a categoria aparecer antes de adicionar).
+ if(b)mostrarBase(cache);else if(cache)mostrar(cache);else $("previa").textContent="";
  previaTimer=setTimeout(async()=>{const info=await buscarScryfall(codigo,numero);
-  if(chave()===k)mostrar(info);},350);}
+  if(chave()!==k)return;
+  if(b)mostrarBase(info);else mostrar(info);},350);}
 $("codigo").oninput=previa;$("numero").oninput=previa;
 async function salvar(payload){$("status").textContent="Salvando…";
  if(!WORKER_URL){$("status").textContent="Worker ainda não configurado: nada foi salvo no GitHub.";return false}
@@ -144,10 +225,13 @@ async function salvar(payload){$("status").textContent="Salvando…";
  $("status").textContent=r.ok?"Salvo no GitHub.":"Erro ao salvar ("+r.status+"): nada foi alterado.";
  return r.ok;}catch(e){$("status").textContent="Erro ao salvar: nada foi alterado.";return false}}
 async function adicionar(codigo,numero,foil){const b=base[codigo+" "+numero];
- if(b){dados[lista].push({codigo,numero,foil,nome:b.nome,preco:b.preco??null});return}
+ if(b){const cache=dados.scryfall[codigo+" "+numero];
+  dados[lista].push({codigo,numero,foil,nome:b.nome,preco:b.preco??null,
+   ...(cache&&cache.categoria?{categoria:cache.categoria}:{})});return}
  const info=await buscarScryfall(codigo,numero);
  dados[lista].push({codigo,numero,foil,nome:info?info.nome:"",preco:null,
-  ...(info?{raridade:info.raridade,cores:info.cores,imagem:info.imagem}:{})});}
+  ...(info?{raridade:info.raridade,cores:info.cores,imagem:info.imagem,
+   ...(info.categoria?{categoria:info.categoria}:{})}:{})});}
 $("adicionar").onclick=async()=>{if(vendo||!$("numero").value.trim())return;
  await adicionar($("codigo").value.trim().toUpperCase(),$("numero").value.trim(),$("foil").checked);
  $("numero").value="";previa();render();await salvar();};
@@ -160,13 +244,20 @@ $("adicionar-varios").onclick=async()=>{if(vendo)return;const toks=$("bulk").val
 function baixar(nome,texto){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([texto]));a.download=nome;a.click()}
 $("exportar-archidekt").onclick=()=>baixar(lista+"-archidekt.txt",
  (vendo?vendo[lista]:dados[lista]).map(i=>`1x ${i.nome} (${i.codigo}) ${i.numero}${i.foil?" *F*":""}`).join("\n"));
+// Formato LigaMagic confirmado, 13 colunas: a categoria vai só no Comentario
+// (entre aspas, com aspas internas dobradas), sem inventar valor novo em
+// Extras/Raridade/Cor.
+const csvCampo=v=>'"'+String(v??"").replace(/"/g,'""').replace(/\s*\n\s*/g," ")+'"';
+function montarCsvLiga(itens){
+ return "Edicao (PTBR),Edicao (EN),Edicao (Sigla),Card (PT),Card (EN),Quantidade,Qualidade,Idioma,Raridade,Cor,Extras,Card #,Comentario\n"+
+  itens.map(i=>[csvCampo(""),csvCampo(""),csvCampo(i.codigo),csvCampo(""),csvCampo(i.nome),1,
+   csvCampo("NM"),csvCampo("PT"),csvCampo(""),csvCampo(""),csvCampo(i.foil?"Foil":""),
+   csvCampo(i.numero),csvCampo(i.categoria||"")].join(",")).join("\n");}
 $("exportar-liga").onclick=()=>baixar(lista+"-ligamagic.csv",
- "Edicao (PTBR),Edicao (EN),Edicao (Sigla),Card (PT),Card (EN),Quantidade,Qualidade,Idioma,Raridade,Cor,Extras,Card #,Comentario\n"+
- (vendo?vendo[lista]:dados[lista]).map(i=>`"","","${i.codigo}","","${i.nome}",1,"NM","PT","","","${i.foil?"Foil":""}","${i.numero}",""`).join("\n"));
+ montarCsvLiga(vendo?vendo[lista]:dados[lista]));
 
 // Ordenação e filtros da tabela (só exibição; não altera os dados salvos).
 let ordem={campo:"codigo",dir:1};
-const semAcento=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
 function comparar(a,b,campo){
  if(campo==="preco"){const pa=a.preco,pb=b.preco;
   if(pa==null&&pb==null)return 0;if(pa==null)return 1;if(pb==null)return -1;
@@ -175,7 +266,7 @@ function comparar(a,b,campo){
  if(campo==="codigo")r=String(a.codigo).localeCompare(String(b.codigo));
  else if(campo==="numero"){const na=parseFloat(a.numero),nb=parseFloat(b.numero);
   r=(!isNaN(na)&&!isNaN(nb)&&na!==nb)?na-nb:String(a.numero).localeCompare(String(b.numero),undefined,{numeric:true});}
- else if(campo==="nome")r=String(a.nome||"").localeCompare(String(b.nome||""),"pt-BR");
+ else if(campo==="nome")r=String(a.nome||"").localeCompare(String(b.nome||""),"pt-BR")||String(a.categoria||"").localeCompare(String(b.categoria||""),"pt-BR");
  else if(campo==="foil")r=(a.foil?0:1)-(b.foil?0:1);
  if(r)return r*ordem.dir;
  r=String(a.codigo).localeCompare(String(b.codigo));if(r)return r;
@@ -186,7 +277,7 @@ function aplicarFiltros(itens){
  const min=$("f-preco-min").value===""?null:parseFloat($("f-preco-min").value);
  const max=$("f-preco-max").value===""?null:parseFloat($("f-preco-max").value);
  return itens.filter(i=>{
-  if(busca&&!semAcento(i.nome+" "+i.codigo+" "+i.numero).includes(busca))return false;
+  if(busca&&!semAcento(i.nome+" "+i.codigo+" "+i.numero+" "+(i.categoria||"")).includes(busca))return false;
   if(foil==="foil"&&!i.foil)return false;
   if(foil==="nao-foil"&&i.foil)return false;
   if(min!=null&&(i.preco==null||i.preco<min))return false;
@@ -208,7 +299,7 @@ function render(){$("titulo").textContent=(vendo?"Arquivada: "+vendo.nome+" · f
  const itens=(vendo?vendo[lista]:dados[lista]).map((i,idx)=>({...i,_idx:idx})),total=itens.reduce((s,i)=>s+(i.preco||0),0);
  const visiveis=ordenarEFiltrar(itens),totalVis=visiveis.reduce((s,i)=>s+(i.preco||0),0);
  $("total").textContent=itens.length+" cartas · total de referência R$ "+total.toFixed(2).replace(".",",")+(visiveis.length!==itens.length?" · mostrando "+visiveis.length+" (R$ "+totalVis.toFixed(2).replace(".",",")+")":"");
- $("lista").innerHTML=visiveis.map(i=>`<tr><td>${i.codigo}</td><td>${i.numero}</td><td>${i.imagem?`<img src="${i.imagem}" alt="">`:""}${i.nome}</td><td>${i.foil?"Foil":""}</td><td>${i.preco==null?"—":"R$ "+i.preco.toFixed(2).replace(".",",")}</td>${vendo?"<td></td>":`<td><button data-remover="${i._idx}">Remover</button></td>`}</tr>`).join("");
+ $("lista").innerHTML=visiveis.map(i=>`<tr><td>${esc(i.codigo)}</td><td>${esc(i.numero)}</td><td>${i.imagem?`<img src="${esc(i.imagem)}" alt="">`:""}${esc(i.nome)}${i.categoria?`<span class="categoria">${esc(i.categoria)}</span>`:""}</td><td>${i.foil?"Foil":""}</td><td>${i.preco==null?"—":"R$ "+i.preco.toFixed(2).replace(".",",")}</td>${vendo?"<td></td>":`<td><button data-remover="${i._idx}">Remover</button></td>`}</tr>`).join("");
  document.querySelectorAll("[data-remover]").forEach(b=>b.onclick=async()=>{dados[lista].splice(+b.dataset.remover,1);render();await salvar();});}
 $("aba-diego").onclick=()=>{lista="diego";render()};
 $("aba-guilherme").onclick=()=>{lista="guilherme";render()};
@@ -226,22 +317,131 @@ $("arquivar").onclick=async()=>{if(vendo)return;
  novo[lista]=[];
  if(await salvar(novo)){dados=novo;render();$("status").textContent="Lista do "+autor+" arquivada e salva no GitHub.";}
  else{$("status").textContent="Arquivamento não salvou: nenhuma lista foi apagada.";render();}};
+// Preço da coleção da LigaMagic: nunca o primeiro nome igual. Prefere
+// código+número quando a linha traz; senão nome + categoria/tratamento + foil.
+// Com várias linhas do mesmo nome sem desambiguar com segurança, não atribui
+// preço novo (melhor sem preço que preço da versão errada) e conta a ambígua.
+const TRATAMENTOS=[
+ ["arte-estendida",["arte estendida","extended art","extended","estendida"]],
+ ["showcase",["showcase"]],
+ ["sem-borda",["sem borda","borderless"]],
+ ["arte-completa",["arte completa","full art"]],
+ ["sem-texto",["sem texto","textless"]],
+ ["etched",["etched"]],
+ ["shattered-glass",["shattered glass","vidro estilhacado"]],
+ ["invertida",["invertida","invertido","inverted"]],
+ ["japonesa",["japonesa","japones","japanese","japan"]],
+ ["phyrexiana",["phyrexiana","phyrexiano","phyrexian"]],
+ ["pre-lancamento",["pre lancamento","prerelease","pre release"]],
+ ["carimbada",["carimbada","carimbado","datestamped","stamped"]],
+ ["buy-a-box",["buy a box","buyabox"]],
+ ["promo-pack",["promo pack","promopack"]],
+ ["box-topper",["box topper","boxtopper"]],
+ ["promo",["promo","promocional"]],
+ ["art-card",["art card","carta de arte"]],
+ ["token",["token","ficha"]],
+ ["emblema",["emblema","emblem"]],
+ ["memorabilia",["memorabilia"]],
+ ["borda-prateada",["borda prateada","silver border"]],
+ ["borda-dourada",["borda dourada","gold border"]],
+ ["variacao",["variacao","variation","variant","variante"]]];
+const textoNorm=s=>" "+semAcento(s).replace(/[^a-z0-9]+/g," ").replace(/\s+/g," ").trim()+" ";
+function tratamentosDe(texto){
+ const t=textoNorm(texto),achados=new Set();
+ for(const[chave,sinonimos]of TRATAMENTOS)
+  if(sinonimos.some(s=>t.includes(textoNorm(s))))achados.add(chave);
+ return achados;}
+function nomeCasa(itemNome,linhaNorm){
+ const limpo=s=>s.replace(/\([^)]*\)/g," ").replace(/\s+/g," ").trim();
+ const candidatos=new Set([itemNome,limpo(itemNome)]);
+ itemNome.split(/\s+\/\/?\s+/).forEach(p=>{candidatos.add(p);candidatos.add(limpo(p))});
+ return[...candidatos].some(c=>{const n=textoNorm(c).trim();
+  return n.length>=2&&linhaNorm.includes(" "+n+" ")});}
+function numeroNorm(n){
+ const m=String(n??"").trim().toLowerCase().match(/^0*(\d+)(.*)$/);
+ return m?m[1]+m[2].trim():String(n??"").trim().toLowerCase();}
+function analisarLinha(texto){
+ const valores=[...texto.matchAll(/R\$\s*([\d.]+,\d{2})/g)]
+  .map(m=>parseFloat(m[1].replace(/\./g,"").replace(",",".")));
+ const tratamentos=tratamentosDe(texto);
+ const semNegacao=textoNorm(texto).replace(/ (non foil|nonfoil|sem foil|nao foil) /g," ");
+ const foil=/ foil /.test(semNegacao)||tratamentos.has("etched");
+ const pares=new Set(),codigos=new Set(),numeros=new Set();
+ const maiusculo=texto.toUpperCase();
+ const registrar=(codigo,numero)=>{codigos.add(codigo);numeros.add(numeroNorm(numero));
+  pares.add(codigo+" "+numeroNorm(numero))};
+ for(const m of maiusculo.matchAll(/\(([A-Z]{2,6})\)\s*#?\s*(\d{1,4}[A-Z★*]?)/g))registrar(m[1],m[2]);
+ for(const m of maiusculo.matchAll(/\b([A-Z]{2,6})\s*[-#]\s*(\d{1,4}[A-Z★*]?)/g))registrar(m[1],m[2]);
+ const ignorar=new Set(["NM","PT","EN","JP","JA","BR","FOIL","USD","R"]);
+ for(const m of maiusculo.matchAll(/\b([A-Z]{3,6})\b/g))
+  if(!ignorar.has(m[1]))codigos.add(m[1]);
+ for(const m of maiusculo.matchAll(/#\s*(\d{1,4}[A-Z★*]?)/g))numeros.add(numeroNorm(m[1]));
+ for(const m of maiusculo.matchAll(/\b(\d{1,4}[A-Z]?)\s*\/\s*\d{1,4}\b/g))numeros.add(numeroNorm(m[1]));
+ for(const m of maiusculo.matchAll(/\bN[ºO°]\s*(\d{1,4}[A-Z★*]?)/g))numeros.add(numeroNorm(m[1]));
+ return {texto,norm:textoNorm(texto),preco:valores.length?Math.min(...valores):null,
+  foil,tratamentos,pares,codigos,numeros};}
+function escolherLinhaPreco(item,linhas){
+ if(!item.nome)return {status:"sem-match"};
+ const comNome=linhas.filter(l=>nomeCasa(item.nome,l.norm));
+ if(!comNome.length)return {status:"sem-match"};
+ const tratItem=tratamentosDe((item.categoria||"")+" "+
+  [...String(item.nome).matchAll(/\(([^)]*)\)/g)].map(m=>m[1]).join(" "));
+ const querFoil=!!item.foil||tratItem.has("etched");
+ const comFoil=comNome.filter(l=>l.foil===querFoil);
+ if(!comFoil.length)return {status:"sem-match"};
+ const codigo=String(item.codigo||"").trim().toUpperCase(),numero=numeroNorm(item.numero);
+ const exatas=comFoil.filter(l=>l.pares.has(codigo+" "+numero)||
+  (l.codigos.has(codigo)&&l.numeros.has(numero)));
+ if(exatas.length)return {status:"ok",via:"codigo-numero",
+  linha:exatas.reduce((a,b)=>b.preco<a.preco?b:a)};
+ const porNumero=comFoil.filter(l=>l.numeros.has(numero)&&
+  (!l.codigos.size||l.codigos.has(codigo)));
+ if(porNumero.length===1)return {status:"ok",via:"numero",linha:porNumero[0]};
+ const candidatas=porNumero.length>1?porNumero:comFoil;
+ if(candidatas.length===1)return {status:"ok",via:"nome-foil",linha:candidatas[0]};
+ if(candidatas.every(l=>l.preco===candidatas[0].preco))
+  return {status:"ok",via:"preco-igual",linha:candidatas[0]};
+ if(!tratItem.size){
+  const semTrat=candidatas.filter(l=>!l.tratamentos.size);
+  if(semTrat.length===1)return {status:"ok",via:"base",linha:semTrat[0]};
+  return {status:"ambiguo"};}
+ const pontuadas=candidatas.map(l=>{
+   const compartilhados=[...tratItem].filter(t=>l.tratamentos.has(t)).length;
+   const extras=[...l.tratamentos].filter(t=>!tratItem.has(t)).length;
+   return {linha:l,compartilhados,score:compartilhados*2-extras-(tratItem.size-compartilhados)}})
+  .filter(p=>p.compartilhados>0);
+ if(!pontuadas.length)return {status:"ambiguo"};
+ const maior=Math.max(...pontuadas.map(p=>p.score));
+ const topo=pontuadas.filter(p=>p.score===maior);
+ if(topo.length===1)return {status:"ok",via:"categoria",linha:topo[0].linha};
+ if(topo.every(p=>p.linha.preco===topo[0].linha.preco))
+  return {status:"ok",via:"categoria",linha:topo[0].linha};
+ return {status:"ambiguo"};}
 $("buscar-precos").onclick=async()=>{const link=$("link-colecao").value.trim();
  if(!link){$("status").textContent="Cole o link da coleção da LigaMagic primeiro.";return}
  dados.linkColecao=link;$("status").textContent="Buscando preços na coleção…";
  try{const r=await fetch(WORKER_URL+"?colecao="+encodeURIComponent(link));
   const html=await r.text();
-  if(!r.ok||/Just a moment|challenges\.cloudflare/.test(html)){$("status").textContent="A LigaMagic bloqueou a leitura automática da coleção. O link ficou salvo; os preços não foram alterados.";await salvar();return}
+  if(!r.ok||/Just a moment|challenges\.cloudflare/.test(html)){
+   const salvou=await salvar();
+   $("status").textContent="A LigaMagic bloqueou a leitura automática da coleção; os preços não foram alterados."+(salvou?" O link ficou salvo.":" O link também não salvou.");
+   return}
   const doc=new DOMParser().parseFromString(html,"text/html");
-  const linhas=[...doc.querySelectorAll("tr")].map(tr=>tr.textContent.replace(/\s+/g," ").trim()).filter(t=>/R\$/.test(t));
-  let atualizadas=0;
+  const linhas=[...doc.querySelectorAll("tr")].map(tr=>tr.textContent.replace(/\s+/g," ").trim())
+   .filter(t=>/R\$/.test(t)).map(analisarLinha).filter(l=>l.preco!=null);
+  let atualizadas=0,ambiguas=0;
   for(const listaNome of ["diego","guilherme"])for(const item of dados[listaNome]){
-   const linha=linhas.find(t=>item.nome&&t.toLowerCase().includes(item.nome.toLowerCase())&&(!item.foil||/foil/i.test(t)));
-   if(!linha)continue;
-   const valores=[...linha.matchAll(/R\$\s*([\d.]+,\d{2})/g)].map(m=>parseFloat(m[1].replace(/\./g,"").replace(",",".")));
-   if(valores.length){item.preco=Math.min(...valores);atualizadas++}}
-  render();$("status").textContent=atualizadas?atualizadas+" preços atualizados da coleção. Salvando…":"Nenhuma carta casou com a coleção; preços não alterados.";
-  await salvar();
+   const resultado=escolherLinhaPreco(item,linhas);
+   if(resultado.status==="ok"){item.preco=resultado.linha.preco;atualizadas++}
+   else if(resultado.status==="ambiguo")ambiguas++;}
+  render();
+  let resumo;
+  if(atualizadas&&ambiguas)resumo=atualizadas+(atualizadas===1?" preço atualizado":" preços atualizados")+" da coleção. "+ambiguas+(ambiguas===1?" ficou ambígua":" ficaram ambíguas")+" (mesmo nome, versões diferentes) e não "+(ambiguas===1?"recebeu":"receberam")+" preço novo.";
+  else if(atualizadas)resumo=atualizadas+(atualizadas===1?" preço atualizado":" preços atualizados")+" da coleção.";
+  else if(ambiguas)resumo="Nenhum preço atualizado: "+ambiguas+(ambiguas===1?" carta ficou ambígua":" cartas ficaram ambíguas")+" (mesmo nome, versões diferentes) e não "+(ambiguas===1?"recebeu":"receberam")+" preço novo.";
+  else resumo="Nenhuma carta casou com a coleção; preços não alterados.";
+  const salvou=await salvar();
+  $("status").textContent=resumo+(salvou?" Salvo no GitHub.":" Não foi possível salvar no GitHub.");
  }catch(e){$("status").textContent="Erro ao buscar a coleção; preços não alterados."}};
 carregar();
 </script></body></html>
