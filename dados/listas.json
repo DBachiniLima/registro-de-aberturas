@@ -1,2393 +1,2406 @@
 {
- "diego": [
-  {
-   "codigo": "FRC",
-   "numero": "92",
-   "foil": false,
-   "nome": "Avacyn, Angel of Horror",
-   "preco": 176.65
-  },
-  {
-   "codigo": "FRC",
-   "numero": "93",
-   "foil": false,
-   "nome": "Jhoira, Weatherlight Corsair",
-   "preco": 1.0
-  },
-  {
-   "codigo": "FRC",
-   "numero": "95",
-   "foil": false,
-   "nome": "Niv-Mizzet, Ghost Counsel",
-   "preco": 21.51
-  },
-  {
-   "codigo": "FRC",
-   "numero": "99",
-   "foil": false,
-   "nome": "Ginger, Queen of Sweets",
-   "preco": 6.95
-  },
-  {
-   "codigo": "FRC",
-   "numero": "102",
-   "foil": false,
-   "nome": "Turbulent Shore",
-   "preco": 18.0
-  },
-  {
-   "codigo": "FRC",
-   "numero": "103",
-   "foil": false,
-   "nome": "Turbulent Wetlands",
-   "preco": 16.65
-  },
-  {
-   "codigo": "AFRA",
-   "numero": "1",
-   "foil": false,
-   "nome": "Emrakul, the Exigent Doom (Art Card with Signature)",
-   "preco": 5.0
-  },
-  {
-   "codigo": "AFRA",
-   "numero": "4",
-   "foil": false,
-   "nome": "Repurposed Enforcer (Art Card with Signature)",
-   "preco": 5.9
-  },
-  {
-   "codigo": "AFRA",
-   "numero": "11",
-   "foil": false,
-   "nome": "Dark Matter Manipulator (Art Card with Signature)",
-   "preco": 4.9
-  },
-  {
-   "codigo": "AFRA",
-   "numero": "13",
-   "foil": false,
-   "nome": "Overwrite the Multiverse (Art Card with Signature)",
-   "preco": 2.7
-  },
-  {
-   "codigo": "AFRA",
-   "numero": "50",
-   "foil": false,
-   "nome": "Face Yourself (Art Card with Signature)",
-   "preco": 4.9
-  },
-  {
-   "codigo": "FRA",
-   "numero": "41",
-   "foil": true,
-   "nome": "Sphinx's Approach",
-   "preco": 0.43
-  },
-  {
-   "codigo": "SPG",
-   "numero": "161",
-   "foil": true,
-   "nome": "Flesh Duplicate",
-   "preco": 209.9
-  },
-  {
-   "codigo": "FRA",
-   "numero": "59",
-   "foil": true,
-   "nome": "Overwrite the Multiverse",
-   "preco": 5.99
-  },
-  {
-   "codigo": "FRA",
-   "numero": "78",
-   "foil": true,
-   "nome": "Craterclaw Colossus",
-   "preco": 39.49
-  },
-  {
-   "codigo": "FRA",
-   "numero": "88",
-   "foil": true,
-   "nome": "Master of Barbs",
-   "preco": 1.5
-  },
-  {
-   "codigo": "FRA",
-   "numero": "91",
-   "foil": true,
-   "nome": "Pyre Rhymer // Molten Tide",
-   "preco": 1.99
-  },
-  {
-   "codigo": "FRA",
-   "numero": "100",
-   "foil": true,
-   "nome": "Carnivorous Cultivator // Enroot",
-   "preco": 4.0
-  },
-  {
-   "codigo": "FRA",
-   "numero": "187",
-   "foil": true,
-   "nome": "Roiling Canopy",
-   "preco": 4.49
-  },
-  {
-   "codigo": "FRA",
-   "numero": "142",
-   "foil": true,
-   "nome": "Null Summoner",
-   "preco": 0.9
-  },
-  {
-   "codigo": "FRA",
-   "numero": "162",
-   "foil": true,
-   "nome": "Vindictive Triumph",
-   "preco": 2.18
-  },
-  {
-   "codigo": "FRA",
-   "numero": "200",
-   "foil": true,
-   "nome": "Liliana the Faultless",
-   "preco": 15.73
-  },
-  {
-   "codigo": "FRA",
-   "numero": "216",
-   "foil": true,
-   "nome": "Jace, Reality Sculptor",
-   "preco": 3.66
-  },
-  {
-   "codigo": "FRA",
-   "numero": "294",
-   "foil": false,
-   "nome": "Lyra, Archangel of Dawn",
-   "preco": 4.39
-  },
-  {
-   "codigo": "FRA",
-   "numero": "300",
-   "foil": false,
-   "nome": "Jace, Reality Sculptor",
-   "preco": 5.6
-  },
-  {
-   "codigo": "FRA",
-   "numero": "300",
-   "foil": false,
-   "nome": "Jace, Reality Sculptor",
-   "preco": 5.6
-  },
-  {
-   "codigo": "FRA",
-   "numero": "300",
-   "foil": true,
-   "nome": "Jace, Reality Sculptor",
-   "preco": 19.9
-  },
-  {
-   "codigo": "FRA",
-   "numero": "301",
-   "foil": false,
-   "nome": "Lyra, Tolarian Archangel",
-   "preco": 2.79
-  },
-  {
-   "codigo": "FRA",
-   "numero": "304",
-   "foil": true,
-   "nome": "Gideon the Oathless",
-   "preco": 2.59
-  },
-  {
-   "codigo": "FRA",
-   "numero": "317",
-   "foil": false,
-   "nome": "Tam, the Possibility",
-   "preco": 1.06
-  },
-  {
-   "codigo": "FRA",
-   "numero": "317",
-   "foil": false,
-   "nome": "Tam, the Possibility",
-   "preco": 1.06
-  },
-  {
-   "codigo": "FRA",
-   "numero": "320",
-   "foil": true,
-   "nome": "Karn, Argent Defender",
-   "preco": 19.88
-  },
-  {
-   "codigo": "FRA",
-   "numero": "322",
-   "foil": false,
-   "nome": "Kindred Judgment",
-   "preco": 6.72
-  },
-  {
-   "codigo": "FRA",
-   "numero": "326",
-   "foil": false,
-   "nome": "Rise of the Deathbringer",
-   "preco": 0.89
-  },
-  {
-   "codigo": "FRA",
-   "numero": "329",
-   "foil": false,
-   "nome": "Stingcaster Mage",
-   "preco": 22.83
-  },
-  {
-   "codigo": "FRA",
-   "numero": "334",
-   "foil": false,
-   "nome": "Germinate Recruits",
-   "preco": 0.81
-  },
-  {
-   "codigo": "FRA",
-   "numero": "334",
-   "foil": false,
-   "nome": "Germinate Recruits",
-   "preco": 0.81
-  },
-  {
-   "codigo": "FRA",
-   "numero": "342",
-   "foil": false,
-   "nome": "Sanctum Lurker",
-   "preco": 3.67
-  },
-  {
-   "codigo": "FRA",
-   "numero": "342",
-   "foil": true,
-   "nome": "Sanctum Lurker",
-   "preco": 7.46
-  },
-  {
-   "codigo": "FRA",
-   "numero": "343",
-   "foil": true,
-   "nome": "Vraska's Final Mercy",
-   "preco": 4.86
-  },
-  {
-   "codigo": "FRA",
-   "numero": "344",
-   "foil": false,
-   "nome": "Master of Barbs",
-   "preco": 0.91
-  },
-  {
-   "codigo": "FRA",
-   "numero": "345",
-   "foil": false,
-   "nome": "Gardenize",
-   "preco": 2.97
-  },
-  {
-   "codigo": "FRA",
-   "numero": "345",
-   "foil": false,
-   "nome": "Gardenize",
-   "preco": 2.97
-  },
-  {
-   "codigo": "FRA",
-   "numero": "349",
-   "foil": true,
-   "nome": "Denzilore Fatehold",
-   "preco": 17.75
-  },
-  {
-   "codigo": "FRA",
-   "numero": "351",
-   "foil": false,
-   "nome": "Ingris Stingerquill",
-   "preco": 23.0
-  },
-  {
-   "codigo": "FRA",
-   "numero": "355",
-   "foil": false,
-   "nome": "Solitary Cell",
-   "preco": 0.61
-  },
-  {
-   "codigo": "FRA",
-   "numero": "355",
-   "foil": false,
-   "nome": "Solitary Cell",
-   "preco": 0.61
-  },
-  {
-   "codigo": "FRA",
-   "numero": "356",
-   "foil": false,
-   "nome": "Stinging Vitriol",
-   "preco": 0.81
-  },
-  {
-   "codigo": "FRA",
-   "numero": "359",
-   "foil": true,
-   "nome": "Flickering Hound",
-   "preco": 18.51
-  },
-  {
-   "codigo": "FRA",
-   "numero": "364",
-   "foil": false,
-   "nome": "Extrapolate the Impossible",
-   "preco": 0.73
-  },
-  {
-   "codigo": "FRA",
-   "numero": "367",
-   "foil": false,
-   "nome": "Ajani's Anguish",
-   "preco": 3.6
-  },
-  {
-   "codigo": "FRA",
-   "numero": "368",
-   "foil": true,
-   "nome": "Draconic Visitor",
-   "preco": 14.0
-  },
-  {
-   "codigo": "FRA",
-   "numero": "371",
-   "foil": false,
-   "nome": "Identity Echo",
-   "preco": 1.88
-  },
-  {
-   "codigo": "FRA",
-   "numero": "376",
-   "foil": false,
-   "nome": "Solarium Sentry",
-   "preco": 0.69
-  },
-  {
-   "codigo": "FRA",
-   "numero": "377",
-   "foil": false,
-   "nome": "Vindictive Triumph",
-   "preco": 1.05
-  },
-  {
-   "codigo": "FRA",
-   "numero": "380",
-   "foil": false,
-   "nome": "Roiling Canopy",
-   "preco": 3.25
-  },
-  {
-   "codigo": "FRA",
-   "numero": "397",
-   "foil": false,
-   "nome": "Praia Deserta / Deserted Beach",
-   "preco": 6.23
-  },
-  {
-   "codigo": "FRA",
-   "numero": "399",
-   "foil": true,
-   "nome": "Campos Baldios / Overgrown Farmland",
-   "preco": 6.06
-  },
-  {
-   "codigo": "FRA",
-   "numero": "399",
-   "foil": false,
-   "nome": "Campos Baldios / Overgrown Farmland",
-   "preco": 4.73
-  },
-  {
-   "codigo": "FRA",
-   "numero": "399",
-   "foil": false,
-   "nome": "Campos Baldios / Overgrown Farmland",
-   "preco": 4.73
-  },
-  {
-   "codigo": "FRA",
-   "numero": "403",
-   "foil": true,
-   "nome": "Emrakul, the Exigent Doom",
-   "preco": 281.86
-  },
-  {
-   "codigo": "FRA",
-   "numero": "426",
-   "foil": false,
-   "nome": "Variable Chaser // Arc of Fortune",
-   "preco": 8.46
-  },
-  {
-   "codigo": "FRA",
-   "numero": "431",
-   "foil": false,
-   "nome": "Codie, Ravenous Codex",
-   "preco": 17.99
-  },
-  {
-   "codigo": "FRA",
-   "numero": "382",
-   "foil": true,
-   "nome": "Planície / Plains",
-   "preco": 2.19
-  },
-  {
-   "codigo": "FRA",
-   "numero": "383",
-   "foil": true,
-   "nome": "Planície / Plains",
-   "preco": 1.99
-  },
-  {
-   "codigo": "FRA",
-   "numero": "384",
-   "foil": true,
-   "nome": "Planície / Plains",
-   "preco": 1.7
-  },
-  {
-   "codigo": "FRA",
-   "numero": "386",
-   "foil": true,
-   "nome": "Ilha / Island",
-   "preco": 2.4
-  },
-  {
-   "codigo": "FRA",
-   "numero": "387",
-   "foil": true,
-   "nome": "Ilha / Island",
-   "preco": 1.98
-  },
-  {
-   "codigo": "FRA",
-   "numero": "389",
-   "foil": true,
-   "nome": "Pântano / Swamp",
-   "preco": 2.85
-  },
-  {
-   "codigo": "FRA",
-   "numero": "390",
-   "foil": true,
-   "nome": "Pântano / Swamp",
-   "preco": 2.03
-  },
-  {
-   "codigo": "FRA",
-   "numero": "391",
-   "foil": true,
-   "nome": "Montanha / Mountain",
-   "preco": 2.95
-  },
-  {
-   "codigo": "FRA",
-   "numero": "392",
-   "foil": true,
-   "nome": "Montanha / Mountain",
-   "preco": 2.94
-  },
-  {
-   "codigo": "FRA",
-   "numero": "393",
-   "foil": true,
-   "nome": "Montanha / Mountain",
-   "preco": 2.93
-  },
-  {
-   "codigo": "FRA",
-   "numero": "394",
-   "foil": true,
-   "nome": "Floresta / Forest",
-   "preco": 2.39
-  },
-  {
-   "codigo": "FRA",
-   "numero": "396",
-   "foil": true,
-   "nome": "Floresta / Forest",
-   "preco": 2.06
-  },
-  {
-   "codigo": "FRA",
-   "numero": "334",
-   "foil": true,
-   "nome": "Germinate Recruits",
-   "preco": 0.99
-  },
-  {
-   "codigo": "FRA",
-   "numero": "154",
-   "foil": true,
-   "nome": "Tenured Tethermage",
-   "preco": 0.72
-  },
-  {
-   "codigo": "FRA",
-   "numero": "111",
-   "foil": true,
-   "nome": "Puppet Crafting",
-   "preco": 1.8
-  },
-  {
-   "codigo": "FRA",
-   "numero": "24",
-   "foil": true,
-   "nome": "Your Fate Ends Here",
-   "preco": 0.32
-  },
-  {
-   "codigo": "FRA",
-   "numero": "24",
-   "foil": true,
-   "nome": "Your Fate Ends Here",
-   "preco": 0.32
-  },
-  {
-   "codigo": "FRA",
-   "numero": "25",
-   "foil": true,
-   "nome": "Countersculpt",
-   "preco": 0.34
-  },
-  {
-   "codigo": "FRA",
-   "numero": "25",
-   "foil": true,
-   "nome": "Countersculpt",
-   "preco": 0.34
-  },
-  {
-   "codigo": "FRA",
-   "numero": "36",
-   "foil": true,
-   "nome": "Precise Redaction",
-   "preco": 0.54
-  },
-  {
-   "codigo": "FRA",
-   "numero": "58",
-   "foil": true,
-   "nome": "Multiply by Zero",
-   "preco": 0.57
-  },
-  {
-   "codigo": "FRA",
-   "numero": "62",
-   "foil": true,
-   "nome": "Rewrite Regrets",
-   "preco": 0.5
-  },
-  {
-   "codigo": "FRA",
-   "numero": "82",
-   "foil": true,
-   "nome": "Essence Burn",
-   "preco": 0.35
-  },
-  {
-   "codigo": "FRA",
-   "numero": "84",
-   "foil": true,
-   "nome": "Fulminous Forte",
-   "preco": 0.35
-  },
-  {
-   "codigo": "FRA",
-   "numero": "102",
-   "foil": true,
-   "nome": "Flourishing Grapple",
-   "preco": 0.32
-  },
-  {
-   "codigo": "FRA",
-   "numero": "112",
-   "foil": true,
-   "nome": "Restore with Empathy",
-   "preco": 0.37
-  },
-  {
-   "codigo": "FRA",
-   "numero": "151",
-   "foil": true,
-   "nome": "Stingerquill Voxmancer // Vicious Verse",
-   "preco": 0.46
-  },
-  {
-   "codigo": "FRA",
-   "numero": "124",
-   "foil": true,
-   "nome": "Bloombrute",
-   "preco": 0.29
-  },
-  {
-   "codigo": "FRA",
-   "numero": "126",
-   "foil": true,
-   "nome": "Clash of Elements",
-   "preco": 0.33
-  },
-  {
-   "codigo": "FRA",
-   "numero": "136",
-   "foil": true,
-   "nome": "Grim Repriser",
-   "preco": 0.44
-  },
-  {
-   "codigo": "FRA",
-   "numero": "138",
-   "foil": true,
-   "nome": "Konstrari Charm",
-   "preco": 0.34
-  },
-  {
-   "codigo": "FRA",
-   "numero": "141",
-   "foil": true,
-   "nome": "Mind Meanderer",
-   "preco": 0.35
-  },
-  {
-   "codigo": "FRA",
-   "numero": "143",
-   "foil": true,
-   "nome": "Paradox Shaper // Omit Variables",
-   "preco": 0.37
-  },
-  {
-   "codigo": "FRA",
-   "numero": "146",
-   "foil": true,
-   "nome": "Prudent Fateseer // Peer Review",
-   "preco": 0.3
-  },
-  {
-   "codigo": "FRA",
-   "numero": "146",
-   "foil": true,
-   "nome": "Prudent Fateseer // Peer Review",
-   "preco": 0.3
-  },
-  {
-   "codigo": "FRA",
-   "numero": "158",
-   "foil": true,
-   "nome": "Twisted Fates",
-   "preco": 0.34
-  },
-  {
-   "codigo": "FRA",
-   "numero": "167",
-   "foil": true,
-   "nome": "Archive Arbiter",
-   "preco": 0.23
-  },
-  {
-   "codigo": "FRA",
-   "numero": "197",
-   "foil": true,
-   "nome": "Ghalta the Immovable",
-   "preco": 0.63
-  },
-  {
-   "codigo": "FRA",
-   "numero": "202",
-   "foil": true,
-   "nome": "Rescue Girl, First Responder",
-   "preco": 0.34
-  },
-  {
-   "codigo": "FRA",
-   "numero": "203",
-   "foil": true,
-   "nome": "Saheeli, Consul of Oversight",
-   "preco": 0.23
-  },
-  {
-   "codigo": "FRA",
-   "numero": "209",
-   "foil": true,
-   "nome": "Yoshimaru, Beloved Companion",
-   "preco": 0.42
-  },
-  {
-   "codigo": "FRA",
-   "numero": "213",
-   "foil": true,
-   "nome": "Fblthp, Impossibly Lost",
-   "preco": 0.56
-  },
-  {
-   "codigo": "FRA",
-   "numero": "215",
-   "foil": true,
-   "nome": "Hapatra, the Desert Frost",
-   "preco": 0.59
-  },
-  {
-   "codigo": "FRA",
-   "numero": "222",
-   "foil": true,
-   "nome": "Traxos, Academy Guardian",
-   "preco": 0.44
-  },
-  {
-   "codigo": "FRA",
-   "numero": "223",
-   "foil": true,
-   "nome": "Way of the Cryomancer",
-   "preco": 0.56
-  },
-  {
-   "codigo": "FRA",
-   "numero": "224",
-   "foil": true,
-   "nome": "Way of the Mind Sculptor",
-   "preco": 0.55
-  },
-  {
-   "codigo": "FRA",
-   "numero": "232",
-   "foil": true,
-   "nome": "Loot, the Anomaly",
-   "preco": 0.71
-  },
-  {
-   "codigo": "FRA",
-   "numero": "234",
-   "foil": true,
-   "nome": "Massacre Girl, Most Wanted",
-   "preco": 0.55
-  },
-  {
-   "codigo": "FRA",
-   "numero": "238",
-   "foil": true,
-   "nome": "Way of the Deathbringer",
-   "preco": 0.34
-  },
-  {
-   "codigo": "FRA",
-   "numero": "241",
-   "foil": true,
-   "nome": "Yargle, Glutão de Urborg / Yargle, Glutton of Urborg",
-   "preco": 0.22
-  },
-  {
-   "codigo": "FRA",
-   "numero": "247",
-   "foil": true,
-   "nome": "Kiora of Fire and Ashes",
-   "preco": 0.53
-  },
-  {
-   "codigo": "FRA",
-   "numero": "249",
-   "foil": true,
-   "nome": "Marwyn, the Clearcutter",
-   "preco": 0.47
-  },
-  {
-   "codigo": "FRA",
-   "numero": "250",
-   "foil": true,
-   "nome": "Pia, Determined Rebuilder",
-   "preco": 0.43
-  },
-  {
-   "codigo": "FRA",
-   "numero": "254",
-   "foil": true,
-   "nome": "Way of the Pyromancer",
-   "preco": 0.63
-  },
-  {
-   "codigo": "FRA",
-   "numero": "258",
-   "foil": true,
-   "nome": "Fblthp, Knows the Way",
-   "preco": 0.6
-  },
-  {
-   "codigo": "FRA",
-   "numero": "260",
-   "foil": true,
-   "nome": "Ghalta the Unstoppable",
-   "preco": 0.83
-  },
-  {
-   "codigo": "FRA",
-   "numero": "262",
-   "foil": true,
-   "nome": "Loot, the Nexus",
-   "preco": 0.83
-  },
-  {
-   "codigo": "FRA",
-   "numero": "263",
-   "foil": true,
-   "nome": "Marwyn, the Preserver",
-   "preco": 0.81
-  },
-  {
-   "codigo": "FRA",
-   "numero": "264",
-   "foil": true,
-   "nome": "Pia, Aether Ascetic",
-   "preco": 8.0
-  },
-  {
-   "codigo": "FRA",
-   "numero": "267",
-   "foil": true,
-   "nome": "Way of the Paradox",
-   "preco": 0.77
-  },
-  {
-   "codigo": "FRA",
-   "numero": "268",
-   "foil": true,
-   "nome": "Way of the Wildspeaker",
-   "preco": 0.45
-  },
-  {
-   "codigo": "FRA",
-   "numero": "269",
-   "foil": true,
-   "nome": "Yoshimaru, Scrappy Stray",
-   "preco": 0.65
-  },
-  {
-   "codigo": "FRA",
-   "numero": "271",
-   "foil": true,
-   "nome": "Hapatra, the Desert Fang",
-   "preco": 0.57
-  },
-  {
-   "codigo": "FRA",
-   "numero": "273",
-   "foil": true,
-   "nome": "Kiora of Salt and Sand",
-   "preco": 0.57
-  },
-  {
-   "codigo": "FRA",
-   "numero": "273",
-   "foil": true,
-   "nome": "Kiora of Salt and Sand",
-   "preco": 0.57
-  },
-  {
-   "codigo": "FRA",
-   "numero": "275",
-   "foil": true,
-   "nome": "Saheeli, Jewel of Avishkar",
-   "preco": 0.34
-  },
-  {
-   "codigo": "FRA",
-   "numero": "275",
-   "foil": true,
-   "nome": "Saheeli, Jewel of Avishkar",
-   "preco": 0.34
-  },
-  {
-   "codigo": "FRA",
-   "numero": "280",
-   "foil": true,
-   "nome": "Traxos, Scourge Eternal",
-   "preco": 0.33
-  },
-  {
-   "codigo": "FRA",
-   "numero": "295",
-   "foil": true,
-   "nome": "Teyo, Lightshield Expert",
-   "preco": 0.4
-  },
-  {
-   "codigo": "FRA",
-   "numero": "296",
-   "foil": true,
-   "nome": "Thalia, the Survivor",
-   "preco": 1.54
-  },
-  {
-   "codigo": "FRA",
-   "numero": "299",
-   "foil": true,
-   "nome": "Geist of Saint Thalia",
-   "preco": 31.98
-  },
-  {
-   "codigo": "FRA",
-   "numero": "299",
-   "foil": true,
-   "nome": "Geist of Saint Thalia",
-   "preco": 31.98
-  },
-  {
-   "codigo": "FRA",
-   "numero": "306",
-   "foil": true,
-   "nome": "Teyo, Diamondblade Mage",
-   "preco": 0.44
-  },
-  {
-   "codigo": "FRA",
-   "numero": "361",
-   "foil": true,
-   "nome": "Refute Destiny",
-   "preco": 2.14
-  },
-  {
-   "codigo": "FRA",
-   "numero": "366",
-   "foil": true,
-   "nome": "Terminal Criticism",
-   "preco": 0.77
-  },
-  {
-   "codigo": "FRA",
-   "numero": "2",
-   "foil": true,
-   "nome": "Academic Ascent",
-   "preco": 0.14
-  },
-  {
-   "codigo": "FRA",
-   "numero": "4",
-   "foil": true,
-   "nome": "Campus Crier",
-   "preco": 0.21
-  },
-  {
-   "codigo": "FRA",
-   "numero": "10",
-   "foil": true,
-   "nome": "Graft Surgeon",
-   "preco": 0.22
-  },
-  {
-   "codigo": "FRA",
-   "numero": "15",
-   "foil": true,
-   "nome": "Memory Trap",
-   "preco": 0.22
-  },
-  {
-   "codigo": "FRA",
-   "numero": "21",
-   "foil": true,
-   "nome": "Shatterwing Pegasus",
-   "preco": 0.2
-  },
-  {
-   "codigo": "FRA",
-   "numero": "22",
-   "foil": true,
-   "nome": "Surgical Precision",
-   "preco": 0.31
-  },
-  {
-   "codigo": "FRA",
-   "numero": "27",
-   "foil": true,
-   "nome": "Cryotheory Adept",
-   "preco": 0.2
-  },
-  {
-   "codigo": "FRA",
-   "numero": "30",
-   "foil": true,
-   "nome": "Icy Reception",
-   "preco": 0.21
-  },
-  {
-   "codigo": "FRA",
-   "numero": "31",
-   "foil": true,
-   "nome": "Infinite Coursework",
-   "preco": 0.2
-  },
-  {
-   "codigo": "FRA",
-   "numero": "37",
-   "foil": true,
-   "nome": "Protege's Awakening",
-   "preco": 0.27
-  },
-  {
-   "codigo": "FRA",
-   "numero": "38",
-   "foil": true,
-   "nome": "Seasoned Cryomancer",
-   "preco": 0.34
-  },
-  {
-   "codigo": "FRA",
-   "numero": "42",
-   "foil": true,
-   "nome": "Surveillance Phantasm",
-   "preco": 0.17
-  },
-  {
-   "codigo": "FRA",
-   "numero": "46",
-   "foil": true,
-   "nome": "Esconjurar / Unsummon",
-   "preco": 0.2
-  },
-  {
-   "codigo": "FRA",
-   "numero": "51",
-   "foil": true,
-   "nome": "Cast Away Doubt",
-   "preco": 0.25
-  },
-  {
-   "codigo": "FRA",
-   "numero": "56",
-   "foil": true,
-   "nome": "Último Suspiro / Last Gasp",
-   "preco": 0.15
-  },
-  {
-   "codigo": "FRA",
-   "numero": "60",
-   "foil": true,
-   "nome": "Rampart Hunter",
-   "preco": 0.22
-  },
-  {
-   "codigo": "FRA",
-   "numero": "61",
-   "foil": true,
-   "nome": "Rank Rat",
-   "preco": 0.2
-  },
-  {
-   "codigo": "FRA",
-   "numero": "65",
-   "foil": true,
-   "nome": "Screeching Soulbreaker",
-   "preco": 0.2
-  },
-  {
-   "codigo": "FRA",
-   "numero": "67",
-   "foil": true,
-   "nome": "Solve for Disappointment",
-   "preco": 0.2
-  },
-  {
-   "codigo": "FRA",
-   "numero": "69",
-   "foil": true,
-   "nome": "Theoretical Necromancer",
-   "preco": 0.2
-  },
-  {
-   "codigo": "FRA",
-   "numero": "75",
-   "foil": true,
-   "nome": "Escalada Flamejante / Blazing Crescendo",
-   "preco": 0.2
-  },
-  {
-   "codigo": "FRA",
-   "numero": "76",
-   "foil": true,
-   "nome": "Chandra's Emberling",
-   "preco": 0.27
-  },
-  {
-   "codigo": "FRA",
-   "numero": "85",
-   "foil": true,
-   "nome": "Hallway Heckler // Vicious Verse",
-   "preco": 0.2
-  },
-  {
-   "codigo": "FRA",
-   "numero": "86",
-   "foil": true,
-   "nome": "Heartstring Puller",
-   "preco": 0.2
-  },
-  {
-   "codigo": "FRA",
-   "numero": "89",
-   "foil": true,
-   "nome": "No Admittance",
-   "preco": 0.3
-  },
-  {
-   "codigo": "FRA",
-   "numero": "92",
-   "foil": true,
-   "nome": "Skilled Battlecarver",
-   "preco": 0.21
-  },
-  {
-   "codigo": "FRA",
-   "numero": "94",
-   "foil": true,
-   "nome": "Tether Technician",
-   "preco": 0.2
-  },
-  {
-   "codigo": "FRA",
-   "numero": "96",
-   "foil": true,
-   "nome": "Wrath of the Bloodmane",
-   "preco": 0.2
-  },
-  {
-   "codigo": "FRA",
-   "numero": "97",
-   "foil": true,
-   "nome": "Arcane Amphisbaena",
-   "preco": 0.31
-  },
-  {
-   "codigo": "FRA",
-   "numero": "98",
-   "foil": true,
-   "nome": "Bestial Incursion",
-   "preco": 0.2
-  },
-  {
-   "codigo": "FRA",
-   "numero": "99",
-   "foil": true,
-   "nome": "Budding Insurgent",
-   "preco": 0.19
-  },
-  {
-   "codigo": "FRA",
-   "numero": "101",
-   "foil": true,
-   "nome": "Compel Brutality",
-   "preco": 0.3
-  },
-  {
-   "codigo": "FRA",
-   "numero": "104",
-   "foil": true,
-   "nome": "Greenhouse Propagator",
-   "preco": 0.27
-  },
-  {
-   "codigo": "FRA",
-   "numero": "109",
-   "foil": true,
-   "nome": "Inspired Tethermage",
-   "preco": 0.27
-  },
-  {
-   "codigo": "FRA",
-   "numero": "117",
-   "foil": true,
-   "nome": "Tethermage's Advantage",
-   "preco": 0.2
-  },
-  {
-   "codigo": "FRA",
-   "numero": "123",
-   "foil": true,
-   "nome": "Blessed Ghoul",
-   "preco": 0.28
-  },
-  {
-   "codigo": "FRA",
-   "numero": "125",
-   "foil": true,
-   "nome": "Charge the Sanctum",
-   "preco": 0.31
-  },
-  {
-   "codigo": "FRA",
-   "numero": "133",
-   "foil": true,
-   "nome": "Fatehold Chronologist // Peer Review",
-   "preco": 0.31
-  },
-  {
-   "codigo": "FRA",
-   "numero": "139",
-   "foil": true,
-   "nome": "Konstrari Improviser // Soul Tether",
-   "preco": 0.22
-  },
-  {
-   "codigo": "FRA",
-   "numero": "164",
-   "foil": true,
-   "nome": "Whiplash Wordsmith // Vicious Verse",
-   "preco": 0.2
-  },
-  {
-   "codigo": "FRA",
-   "numero": "166",
-   "foil": true,
-   "nome": "Afterthought Sentry",
-   "preco": 0.21
-  },
-  {
-   "codigo": "FRA",
-   "numero": "177",
-   "foil": true,
-   "nome": "Fatehold Annex",
-   "preco": 0.27
-  },
-  {
-   "codigo": "FRA",
-   "numero": "178",
-   "foil": true,
-   "nome": "Formidable Commons",
-   "preco": 0.2
-  },
-  {
-   "codigo": "FRA",
-   "numero": "183",
-   "foil": true,
-   "nome": "Konstrari Annex",
-   "preco": 0.2
-  },
-  {
-   "codigo": "FRA",
-   "numero": "184",
-   "foil": true,
-   "nome": "Meticulous Commons",
-   "preco": 0.21
-  },
-  {
-   "codigo": "FRA",
-   "numero": "188",
-   "foil": true,
-   "nome": "Room of Refuge",
-   "preco": 0.28
-  },
-  {
-   "codigo": "FRA",
-   "numero": "190",
-   "foil": true,
-   "nome": "Stingerquill Annex",
-   "preco": 0.3
-  },
-  {
-   "codigo": "FRA",
-   "numero": "191",
-   "foil": true,
-   "nome": "Theorist's Sanctum",
-   "preco": 0.22
-  },
-  {
-   "codigo": "TFRA",
-   "numero": "8",
-   "foil": true,
-   "nome": "Beast 4/4 // Sculpture Treasure 1/1",
-   "preco": 2.54
-  },
-  {
-   "codigo": "TFRA",
-   "numero": "5",
-   "foil": true,
-   "nome": "Jace (#05)",
-   "preco": 5.0
-  },
-  {
-   "codigo": "TFRA",
-   "numero": "6",
-   "foil": true,
-   "nome": "Leviathan 8/8 // Beast 4/4",
-   "preco": 6.37
-  },
-  {
-   "codigo": "TFRA",
-   "numero": "5",
-   "foil": true,
-   "nome": "Jace (#05)",
-   "preco": 5.0
-  },
-  {
-   "codigo": "TFRA",
-   "numero": "13",
-   "foil": true,
-   "nome": "Sculpture Treasure 1/1",
-   "preco": 5.2
-  },
-  {
-   "codigo": "TFRA",
-   "numero": "7",
-   "foil": true,
-   "nome": "Dragon 5/5 // Treasure (#15)",
-   "preco": 18.0
-  },
-  {
-   "codigo": "TFRA",
-   "numero": "6",
-   "foil": true,
-   "nome": "Leviathan 8/8 // Beast 4/4",
-   "preco": 6.37
-  },
-  {
-   "codigo": "TFRA",
-   "numero": "1",
-   "foil": true,
-   "nome": "Cadet 2/2 // Beast 4/4",
-   "preco": 2.54
-  },
-  {
-   "codigo": "TFRA",
-   "numero": "3",
-   "foil": true,
-   "nome": "Angel 3/3 // Beast 4/4",
-   "preco": 3.6
-  },
-  {
-   "codigo": "TFRA",
-   "numero": "1",
-   "foil": true,
-   "nome": "Cadet 2/2 // Beast 4/4",
-   "preco": 2.54
-  },
-  {
-   "codigo": "TFRA",
-   "numero": "8",
-   "foil": true,
-   "nome": "Beast 4/4 // Sculpture Treasure 1/1",
-   "preco": 2.54
-  },
-  {
-   "codigo": "TFRA",
-   "numero": "15",
-   "foil": true,
-   "nome": "Tesouro (#15) / Treasure (#15)",
-   "preco": 10.0
-  },
-  {
-   "codigo": "TKFRC",
-   "numero": "11",
-   "foil": true,
-   "nome": "Citizen 1/1 // The Monarch (#17)",
-   "preco": 25.0
-  },
-  {
-   "codigo": "TKFRC",
-   "numero": "16",
-   "foil": true,
-   "nome": "Phyrexian Mite 1/1",
-   "preco": null
-  }
- ],
- "guilherme": [
-  {
-   "codigo": "AFRA",
-   "numero": "43",
-   "foil": false,
-   "nome": "Null Summoner",
-   "preco": null
-  },
-  {
-   "codigo": "TFRA",
-   "numero": "1 // 5",
-   "foil": false,
-   "nome": "Cadet 2/2 // Jace",
-   "preco": null
-  },
-  {
-   "codigo": "TFRA",
-   "numero": "1 // 5",
-   "foil": false,
-   "nome": "Cadet 2/2 // Jace",
-   "preco": null
-  },
-  {
-   "codigo": "TFRA",
-   "numero": "11 // 14",
-   "foil": false,
-   "nome": "Heartwood (#11) // Thopter 1/1",
-   "preco": null
-  },
-  {
-   "codigo": "TFRA",
-   "numero": "11 // 14",
-   "foil": false,
-   "nome": "Heartwood (#11) // Thopter 1/1",
-   "preco": null
-  },
-  {
-   "codigo": "TFRA",
-   "numero": "11 // 14",
-   "foil": true,
-   "nome": "Heartwood (#11) // Thopter 1/1",
-   "preco": null
-  },
-  {
-   "codigo": "FRA",
-   "numero": "1",
-   "foil": false,
-   "nome": "Emrakul, the Exigent Doom",
-   "preco": 43.7
-  },
-  {
-   "codigo": "FRA",
-   "numero": "2",
-   "foil": false,
-   "nome": "Academic Ascent",
-   "preco": 0.1
-  },
-  {
-   "codigo": "FRA",
-   "numero": "4",
-   "foil": false,
-   "nome": "Campus Crier",
-   "preco": 0.09
-  },
-  {
-   "codigo": "FRA",
-   "numero": "6",
-   "foil": true,
-   "nome": "Fateshaper Aspirant",
-   "preco": 0.13
-  },
-  {
-   "codigo": "FRA",
-   "numero": "10",
-   "foil": false,
-   "nome": "Graft Surgeon",
-   "preco": 0.13
-  },
-  {
-   "codigo": "FRA",
-   "numero": "16",
-   "foil": false,
-   "nome": "Predictive Preparations",
-   "preco": 0.13
-  },
-  {
-   "codigo": "FRA",
-   "numero": "22",
-   "foil": false,
-   "nome": "Surgical Precision",
-   "preco": 0.15
-  },
-  {
-   "codigo": "FRA",
-   "numero": "23",
-   "foil": false,
-   "nome": "Unflinching Hortimancer",
-   "preco": 0.16
-  },
-  {
-   "codigo": "FRA",
-   "numero": "23",
-   "foil": false,
-   "nome": "Unflinching Hortimancer",
-   "preco": 0.16
-  },
-  {
-   "codigo": "FRA",
-   "numero": "27",
-   "foil": true,
-   "nome": "Cryotheory Adept",
-   "preco": 0.14
-  },
-  {
-   "codigo": "FRA",
-   "numero": "29",
-   "foil": true,
-   "nome": "Divining Duelist",
-   "preco": 0.09
-  },
-  {
-   "codigo": "FRA",
-   "numero": "33",
-   "foil": false,
-   "nome": "Mindseeker Oculus",
-   "preco": 0.09
-  },
-  {
-   "codigo": "FRA",
-   "numero": "34",
-   "foil": false,
-   "nome": "Perfected Theory",
-   "preco": 0.2
-  },
-  {
-   "codigo": "FRA",
-   "numero": "35",
-   "foil": false,
-   "nome": "Plan for All Outcomes",
-   "preco": 0.11
-  },
-  {
-   "codigo": "FRA",
-   "numero": "36",
-   "foil": true,
-   "nome": "Precise Redaction",
-   "preco": 0.21
-  },
-  {
-   "codigo": "FRA",
-   "numero": "39",
-   "foil": false,
-   "nome": "Semester Foreseer",
-   "preco": 0.09
-  },
-  {
-   "codigo": "FRA",
-   "numero": "42",
-   "foil": false,
-   "nome": "Surveillance Phantasm",
-   "preco": 0.09
-  },
-  {
-   "codigo": "FRA",
-   "numero": "43",
-   "foil": false,
-   "nome": "The Theorist, Jace Beleren",
-   "preco": 279.3
-  },
-  {
-   "codigo": "FRA",
-   "numero": "45",
-   "foil": false,
-   "nome": "Undulating Witness",
-   "preco": 0.13
-  },
-  {
-   "codigo": "FRA",
-   "numero": "45",
-   "foil": false,
-   "nome": "Undulating Witness",
-   "preco": 0.13
-  },
-  {
-   "codigo": "FRA",
-   "numero": "48",
-   "foil": false,
-   "nome": "Apex Witchstalker",
-   "preco": 0.09
-  },
-  {
-   "codigo": "FRA",
-   "numero": "56",
-   "foil": false,
-   "nome": "Last Gasp",
-   "preco": 0.09
-  },
-  {
-   "codigo": "FRA",
-   "numero": "60",
-   "foil": false,
-   "nome": "Rampart Hunter",
-   "preco": 0.09
-  },
-  {
-   "codigo": "FRA",
-   "numero": "70",
-   "foil": false,
-   "nome": "Void Extrapolator",
-   "preco": 0.14
-  },
-  {
-   "codigo": "FRA",
-   "numero": "75",
-   "foil": false,
-   "nome": "Blaze Crescendo",
-   "preco": 0.08
-  },
-  {
-   "codigo": "FRA",
-   "numero": "77",
-   "foil": true,
-   "nome": "Command the Stage",
-   "preco": 0.1
-  },
-  {
-   "codigo": "FRA",
-   "numero": "84",
-   "foil": false,
-   "nome": "Fulminous Forte",
-   "preco": 0.19
-  },
-  {
-   "codigo": "FRA",
-   "numero": "85",
-   "foil": false,
-   "nome": "Hallway Heckler",
-   "preco": 0.13
-  },
-  {
-   "codigo": "FRA",
-   "numero": "86",
-   "foil": false,
-   "nome": "Heartstring Puller",
-   "preco": 0.13
-  },
-  {
-   "codigo": "FRA",
-   "numero": "86",
-   "foil": false,
-   "nome": "Heartstring Puller",
-   "preco": 0.13
-  },
-  {
-   "codigo": "FRA",
-   "numero": "88",
-   "foil": false,
-   "nome": "Master of Barbs",
-   "preco": 1.5
-  },
-  {
-   "codigo": "FRA",
-   "numero": "88",
-   "foil": true,
-   "nome": "Master of Barbs",
-   "preco": 1.5
-  },
-  {
-   "codigo": "FRA",
-   "numero": "89",
-   "foil": false,
-   "nome": "No Admittance",
-   "preco": 0.1
-  },
-  {
-   "codigo": "FRA",
-   "numero": "89",
-   "foil": true,
-   "nome": "No Admittance",
-   "preco": 0.1
-  },
-  {
-   "codigo": "FRA",
-   "numero": "92",
-   "foil": false,
-   "nome": "Skilled Battlecarver",
-   "preco": 0.14
-  },
-  {
-   "codigo": "FRA",
-   "numero": "94",
-   "foil": false,
-   "nome": "Tether Technician",
-   "preco": 0.13
-  },
-  {
-   "codigo": "FRA",
-   "numero": "97",
-   "foil": false,
-   "nome": "Arcane Amphisbaena",
-   "preco": 0.14
-  },
-  {
-   "codigo": "FRA",
-   "numero": "97",
-   "foil": false,
-   "nome": "Arcane Amphisbaena",
-   "preco": 0.14
-  },
-  {
-   "codigo": "FRA",
-   "numero": "98",
-   "foil": true,
-   "nome": "Bestial Incursion",
-   "preco": 0.14
-  },
-  {
-   "codigo": "FRA",
-   "numero": "99",
-   "foil": false,
-   "nome": "Budding Insurgent",
-   "preco": 0.13
-  },
-  {
-   "codigo": "FRA",
-   "numero": "104",
-   "foil": true,
-   "nome": "Greenhouse Propagator",
-   "preco": 0.14
-  },
-  {
-   "codigo": "FRA",
-   "numero": "109",
-   "foil": true,
-   "nome": "Hunter's Axe",
-   "preco": 0.14
-  },
-  {
-   "codigo": "FRA",
-   "numero": "111",
-   "foil": false,
-   "nome": "Puppet Crafting",
-   "preco": 0.34
-  },
-  {
-   "codigo": "FRA",
-   "numero": "115",
-   "foil": true,
-   "nome": "Sureshot Sower",
-   "preco": 0.08
-  },
-  {
-   "codigo": "FRA",
-   "numero": "119",
-   "foil": false,
-   "nome": "Vinelasher Adept",
-   "preco": 0.09
-  },
-  {
-   "codigo": "FRA",
-   "numero": "119",
-   "foil": false,
-   "nome": "Vinelasher Adept",
-   "preco": 0.09
-  },
-  {
-   "codigo": "FRA",
-   "numero": "120",
-   "foil": false,
-   "nome": "Wrecking Gecko",
-   "preco": 0.09
-  },
-  {
-   "codigo": "FRA",
-   "numero": "120",
-   "foil": false,
-   "nome": "Wrecking Gecko",
-   "preco": 0.09
-  },
-  {
-   "codigo": "FRA",
-   "numero": "124",
-   "foil": false,
-   "nome": "Bloombrute",
-   "preco": 0.14
-  },
-  {
-   "codigo": "FRA",
-   "numero": "125",
-   "foil": false,
-   "nome": "Charge the Sanctum",
-   "preco": 0.14
-  },
-  {
-   "codigo": "FRA",
-   "numero": "125",
-   "foil": false,
-   "nome": "Charge the Sanctum",
-   "preco": 0.14
-  },
-  {
-   "codigo": "FRA",
-   "numero": "127",
-   "foil": false,
-   "nome": "Craftwork Crusher",
-   "preco": 0.19
-  },
-  {
-   "codigo": "FRA",
-   "numero": "134",
-   "foil": false,
-   "nome": "Ferocity of the Hunt",
-   "preco": 0.14
-  },
-  {
-   "codigo": "FRA",
-   "numero": "141",
-   "foil": true,
-   "nome": "Mind Meanderer",
-   "preco": 0.2
-  },
-  {
-   "codigo": "FRA",
-   "numero": "144",
-   "foil": false,
-   "nome": "Primal Witchstalker",
-   "preco": 0.2
-  },
-  {
-   "codigo": "FRA",
-   "numero": "147",
-   "foil": false,
-   "nome": "Recursive Recruitment",
-   "preco": 0.19
-  },
-  {
-   "codigo": "FRA",
-   "numero": "151",
-   "foil": false,
-   "nome": "Stingerquill Voxmancer",
-   "preco": 0.18
-  },
-  {
-   "codigo": "FRA",
-   "numero": "153",
-   "foil": false,
-   "nome": "Tam's Resistance",
-   "preco": 0.09
-  },
-  {
-   "codigo": "FRA",
-   "numero": "153",
-   "foil": false,
-   "nome": "Tam's Resistance",
-   "preco": 0.09
-  },
-  {
-   "codigo": "FRA",
-   "numero": "156",
-   "foil": false,
-   "nome": "Theorix Metamage",
-   "preco": 0.13
-  },
-  {
-   "codigo": "FRA",
-   "numero": "160",
-   "foil": true,
-   "nome": "Vigorbloom Charm",
-   "preco": 0.29
-  },
-  {
-   "codigo": "FRA",
-   "numero": "161",
-   "foil": false,
-   "nome": "Vigorbloom Vanguard",
-   "preco": 0.2
-  },
-  {
-   "codigo": "FRA",
-   "numero": "163",
-   "foil": true,
-   "nome": "Warrior's Blades",
-   "preco": 0.14
-  },
-  {
-   "codigo": "FRA",
-   "numero": "166",
-   "foil": true,
-   "nome": "Afterthought Sentry",
-   "preco": 0.13
-  },
-  {
-   "codigo": "FRA",
-   "numero": "172",
-   "foil": false,
-   "nome": "Living Library",
-   "preco": 0.13
-  },
-  {
-   "codigo": "FRA",
-   "numero": "174",
-   "foil": false,
-   "nome": "Murmuring Volume",
-   "preco": 0.15
-  },
-  {
-   "codigo": "FRA",
-   "numero": "174",
-   "foil": true,
-   "nome": "Murmuring Volume",
-   "preco": 0.15
-  },
-  {
-   "codigo": "FRA",
-   "numero": "175",
-   "foil": false,
-   "nome": "Dedicated Commons",
-   "preco": 0.2
-  },
-  {
-   "codigo": "FRA",
-   "numero": "184",
-   "foil": false,
-   "nome": "Meticulous Commons",
-   "preco": 0.2
-  },
-  {
-   "codigo": "FRA",
-   "numero": "188",
-   "foil": false,
-   "nome": "Room of Refuge",
-   "preco": 0.17
-  },
-  {
-   "codigo": "FRA",
-   "numero": "191",
-   "foil": true,
-   "nome": "Theorist's Sanctum",
-   "preco": 2.6
-  },
-  {
-   "codigo": "FRA",
-   "numero": "203",
-   "foil": true,
-   "nome": "Saheeli, Consul of Oversight",
-   "preco": 0.13
-  },
-  {
-   "codigo": "FRA",
-   "numero": "203",
-   "foil": false,
-   "nome": "Saheeli, Consul of Oversight",
-   "preco": 0.13
-  },
-  {
-   "codigo": "FRA",
-   "numero": "205",
-   "foil": true,
-   "nome": "Thalia, the Survivor",
-   "preco": 0.37
-  },
-  {
-   "codigo": "FRA",
-   "numero": "206",
-   "foil": false,
-   "nome": "Tomik, Orzhov Lawmage",
-   "preco": 0.3
-  },
-  {
-   "codigo": "FRA",
-   "numero": "208",
-   "foil": false,
-   "nome": "Way of the Mentor",
-   "preco": 0.18
-  },
-  {
-   "codigo": "FRA",
-   "numero": "209",
-   "foil": false,
-   "nome": "Yoshimaru, Beloved Companion",
-   "preco": 0.28
-  },
-  {
-   "codigo": "FRA",
-   "numero": "214",
-   "foil": true,
-   "nome": "Geist of Saint Thalia",
-   "preco": 4.0
-  },
-  {
-   "codigo": "FRA",
-   "numero": "226",
-   "foil": false,
-   "nome": "Yuriko, Hope from the Shadows",
-   "preco": 0.24
-  },
-  {
-   "codigo": "FRA",
-   "numero": "228",
-   "foil": false,
-   "nome": "Gallia, Tragic Host",
-   "preco": 0.14
-  },
-  {
-   "codigo": "FRA",
-   "numero": "232",
-   "foil": false,
-   "nome": "Loot, the Anomaly",
-   "preco": 0.17
-  },
-  {
-   "codigo": "FRA",
-   "numero": "232",
-   "foil": true,
-   "nome": "Loot, the Anomaly",
-   "preco": 0.17
-  },
-  {
-   "codigo": "FRA",
-   "numero": "233",
-   "foil": false,
-   "nome": "Mabel, Bitter Recluse",
-   "preco": 0.34
-  },
-  {
-   "codigo": "FRA",
-   "numero": "235",
-   "foil": false,
-   "nome": "Proft, Sinister Mastermind",
-   "preco": 0.15
-  },
-  {
-   "codigo": "FRA",
-   "numero": "245",
-   "foil": false,
-   "nome": "Gallia, the Merrymaker",
-   "preco": 0.24
-  },
-  {
-   "codigo": "FRA",
-   "numero": "250",
-   "foil": false,
-   "nome": "Pia, Determined Rebuilder",
-   "preco": 0.18
-  },
-  {
-   "codigo": "FRA",
-   "numero": "253",
-   "foil": false,
-   "nome": "Tomik, Izzet Sparkmage",
-   "preco": 0.35
-  },
-  {
-   "codigo": "FRA",
-   "numero": "255",
-   "foil": false,
-   "nome": "Way of the Warlord",
-   "preco": 0.18
-  },
-  {
-   "codigo": "FRA",
-   "numero": "258",
-   "foil": false,
-   "nome": "Fblthp, Knows the Way",
-   "preco": 0.19
-  },
-  {
-   "codigo": "FRA",
-   "numero": "261",
-   "foil": true,
-   "nome": "Jiang Yanggu, Never Alone",
-   "preco": 0.18
-  },
-  {
-   "codigo": "FRA",
-   "numero": "262",
-   "foil": false,
-   "nome": "Loot, the Nexus",
-   "preco": 0.33
-  },
-  {
-   "codigo": "FRA",
-   "numero": "264",
-   "foil": false,
-   "nome": "Pia, Aether Ascetic",
-   "preco": 0.98
-  },
-  {
-   "codigo": "FRA",
-   "numero": "269",
-   "foil": false,
-   "nome": "Yoshimaru, Scrappy Stray",
-   "preco": 0.22
-  },
-  {
-   "codigo": "FRA",
-   "numero": "274",
-   "foil": true,
-   "nome": "Mabel, Valley Hero",
-   "preco": 0.21
-  },
-  {
-   "codigo": "FRA",
-   "numero": "275",
-   "foil": false,
-   "nome": "Saheeli, Jewel of Avishkar",
-   "preco": 0.25
-  },
-  {
-   "codigo": "FRA",
-   "numero": "275",
-   "foil": true,
-   "nome": "Saheeli, Jewel of Avishkar",
-   "preco": 0.25
-  },
-  {
-   "codigo": "FRA",
-   "numero": "277",
-   "foil": false,
-   "nome": "Vraska, Soul of Stone",
-   "preco": 1.61
-  },
-  {
-   "codigo": "FRA",
-   "numero": "323",
-   "foil": false,
-   "nome": "Return to the Light Realms",
-   "preco": 33.99
-  },
-  {
-   "codigo": "FRA",
-   "numero": "328",
-   "foil": false,
-   "nome": "Curse-Marred Demon",
-   "preco": 2.69
-  },
-  {
-   "codigo": "FRA",
-   "numero": "331",
-   "foil": false,
-   "nome": "Omnipresence",
-   "preco": 6.24
-  },
-  {
-   "codigo": "FRA",
-   "numero": "348",
-   "foil": false,
-   "nome": "Avatar of Burgeoning Echoes",
-   "preco": 17.9
-  },
-  {
-   "codigo": "FRA",
-   "numero": "353",
-   "foil": false,
-   "nome": "Null Summoner",
-   "preco": 0.63
-  },
-  {
-   "codigo": "FRA",
-   "numero": "353",
-   "foil": true,
-   "nome": "Null Summoner",
-   "preco": 0.63
-  },
-  {
-   "codigo": "FRA",
-   "numero": "371",
-   "foil": false,
-   "nome": "Identity Echo",
-   "preco": 1.88
-  },
-  {
-   "codigo": "FRA",
-   "numero": "379",
-   "foil": false,
-   "nome": "Hall of Echoes",
-   "preco": 9.9
-  },
-  {
-   "codigo": "FRA",
-   "numero": "379",
-   "foil": true,
-   "nome": "Hall of Echoes",
-   "preco": 9.9
-  },
-  {
-   "codigo": "FRA",
-   "numero": "382",
-   "foil": false,
-   "nome": "Plains (#382)",
-   "preco": 7.9
-  },
-  {
-   "codigo": "FRA",
-   "numero": "382",
-   "foil": true,
-   "nome": "Plains (#382)",
-   "preco": 7.9
-  },
-  {
-   "codigo": "FRA",
-   "numero": "383",
-   "foil": true,
-   "nome": "Plains (#383)",
-   "preco": 7.9
-  },
-  {
-   "codigo": "FRA",
-   "numero": "384",
-   "foil": true,
-   "nome": "Plains (#384)",
-   "preco": 7.9
-  },
-  {
-   "codigo": "FRA",
-   "numero": "384",
-   "foil": true,
-   "nome": "Plains (#384)",
-   "preco": 7.9
-  },
-  {
-   "codigo": "FRA",
-   "numero": "385",
-   "foil": true,
-   "nome": "Island (#385)",
-   "preco": 7.9
-  },
-  {
-   "codigo": "FRA",
-   "numero": "385",
-   "foil": true,
-   "nome": "Island (#385)",
-   "preco": 7.9
-  },
-  {
-   "codigo": "FRA",
-   "numero": "386",
-   "foil": true,
-   "nome": "Island (#386)",
-   "preco": 7.9
-  },
-  {
-   "codigo": "FRA",
-   "numero": "387",
-   "foil": true,
-   "nome": "Island (#387)",
-   "preco": 7.9
-  },
-  {
-   "codigo": "FRA",
-   "numero": "387",
-   "foil": true,
-   "nome": "Island (#387)",
-   "preco": 7.9
-  },
-  {
-   "codigo": "FRA",
-   "numero": "388",
-   "foil": false,
-   "nome": "Swamp (#388)",
-   "preco": 7.9
-  },
-  {
-   "codigo": "FRA",
-   "numero": "388",
-   "foil": true,
-   "nome": "Swamp (#388)",
-   "preco": 7.9
-  },
-  {
-   "codigo": "FRA",
-   "numero": "389",
-   "foil": true,
-   "nome": "Swamp (#389)",
-   "preco": 7.9
-  },
-  {
-   "codigo": "FRA",
-   "numero": "390",
-   "foil": true,
-   "nome": "Swamp (#390)",
-   "preco": 7.9
-  },
-  {
-   "codigo": "FRA",
-   "numero": "390",
-   "foil": true,
-   "nome": "Swamp (#390)",
-   "preco": 7.9
-  },
-  {
-   "codigo": "FRA",
-   "numero": "391",
-   "foil": true,
-   "nome": "Mountain (#391)",
-   "preco": 7.9
-  },
-  {
-   "codigo": "FRA",
-   "numero": "391",
-   "foil": true,
-   "nome": "Mountain (#391)",
-   "preco": 7.9
-  },
-  {
-   "codigo": "FRA",
-   "numero": "391",
-   "foil": true,
-   "nome": "Mountain (#391)",
-   "preco": 7.9
-  },
-  {
-   "codigo": "FRA",
-   "numero": "392",
-   "foil": true,
-   "nome": "Mountain (#392)",
-   "preco": 7.9
-  },
-  {
-   "codigo": "FRA",
-   "numero": "393",
-   "foil": true,
-   "nome": "Mountain (#393)",
-   "preco": 7.9
-  },
-  {
-   "codigo": "FRA",
-   "numero": "394",
-   "foil": false,
-   "nome": "Forest (#394)",
-   "preco": 7.9
-  },
-  {
-   "codigo": "FRA",
-   "numero": "394",
-   "foil": true,
-   "nome": "Forest (#394)",
-   "preco": 7.9
-  },
-  {
-   "codigo": "FRA",
-   "numero": "395",
-   "foil": true,
-   "nome": "Forest (#395)",
-   "preco": 7.9
-  },
-  {
-   "codigo": "FRA",
-   "numero": "396",
-   "foil": true,
-   "nome": "Forest (#396)",
-   "preco": 7.9
-  },
-  {
-   "codigo": "FRA",
-   "numero": "396",
-   "foil": true,
-   "nome": "Forest (#396)",
-   "preco": 7.9
-  },
-  {
-   "codigo": "FRA",
-   "numero": "443",
-   "foil": true,
-   "nome": "The Theorist, Jace Beleren",
-   "preco": 549.95
-  },
-  {
-   "codigo": "FRA",
-   "numero": "448",
-   "foil": true,
-   "nome": "Omnipresence",
-   "preco": 61.72
-  },
-  {
-   "codigo": "FRC",
-   "numero": "91",
-   "foil": false,
-   "nome": "Teferi's Reproach",
-   "preco": 4.71
-  },
-  {
-   "codigo": "SLD",
-   "numero": "8500",
-   "foil": true,
-   "nome": "Stubborn Denial",
-   "preco": null
-  }
- ]
+  "diego": [],
+  "guilherme": [],
+  "arquivadas": [
+    {
+      "nome": "Reality Fracture Collector 15/12/2026",
+      "data": "16/12/2026",
+      "autores": [
+        "Diego",
+        "Guilherme"
+      ],
+      "diego": [
+        {
+          "codigo": "FRC",
+          "numero": "92",
+          "foil": false,
+          "nome": "Avacyn, Angel of Horror",
+          "preco": 176.65
+        },
+        {
+          "codigo": "FRC",
+          "numero": "93",
+          "foil": false,
+          "nome": "Jhoira, Weatherlight Corsair",
+          "preco": 1
+        },
+        {
+          "codigo": "FRC",
+          "numero": "95",
+          "foil": false,
+          "nome": "Niv-Mizzet, Ghost Counsel",
+          "preco": 21.51
+        },
+        {
+          "codigo": "FRC",
+          "numero": "99",
+          "foil": false,
+          "nome": "Ginger, Queen of Sweets",
+          "preco": 6.95
+        },
+        {
+          "codigo": "FRC",
+          "numero": "102",
+          "foil": false,
+          "nome": "Turbulent Shore",
+          "preco": 18
+        },
+        {
+          "codigo": "FRC",
+          "numero": "103",
+          "foil": false,
+          "nome": "Turbulent Wetlands",
+          "preco": 16.65
+        },
+        {
+          "codigo": "AFRA",
+          "numero": "1",
+          "foil": false,
+          "nome": "Emrakul, the Exigent Doom (Art Card with Signature)",
+          "preco": 5
+        },
+        {
+          "codigo": "AFRA",
+          "numero": "4",
+          "foil": false,
+          "nome": "Repurposed Enforcer (Art Card with Signature)",
+          "preco": 5.9
+        },
+        {
+          "codigo": "AFRA",
+          "numero": "11",
+          "foil": false,
+          "nome": "Dark Matter Manipulator (Art Card with Signature)",
+          "preco": 4.9
+        },
+        {
+          "codigo": "AFRA",
+          "numero": "13",
+          "foil": false,
+          "nome": "Overwrite the Multiverse (Art Card with Signature)",
+          "preco": 2.7
+        },
+        {
+          "codigo": "AFRA",
+          "numero": "50",
+          "foil": false,
+          "nome": "Face Yourself (Art Card with Signature)",
+          "preco": 4.9
+        },
+        {
+          "codigo": "FRA",
+          "numero": "41",
+          "foil": true,
+          "nome": "Sphinx's Approach",
+          "preco": 0.43
+        },
+        {
+          "codigo": "SPG",
+          "numero": "161",
+          "foil": true,
+          "nome": "Flesh Duplicate",
+          "preco": 209.9
+        },
+        {
+          "codigo": "FRA",
+          "numero": "59",
+          "foil": true,
+          "nome": "Overwrite the Multiverse",
+          "preco": 5.99
+        },
+        {
+          "codigo": "FRA",
+          "numero": "78",
+          "foil": true,
+          "nome": "Craterclaw Colossus",
+          "preco": 39.49
+        },
+        {
+          "codigo": "FRA",
+          "numero": "88",
+          "foil": true,
+          "nome": "Master of Barbs",
+          "preco": 1.5
+        },
+        {
+          "codigo": "FRA",
+          "numero": "91",
+          "foil": true,
+          "nome": "Pyre Rhymer // Molten Tide",
+          "preco": 1.99
+        },
+        {
+          "codigo": "FRA",
+          "numero": "100",
+          "foil": true,
+          "nome": "Carnivorous Cultivator // Enroot",
+          "preco": 4
+        },
+        {
+          "codigo": "FRA",
+          "numero": "187",
+          "foil": true,
+          "nome": "Roiling Canopy",
+          "preco": 4.49
+        },
+        {
+          "codigo": "FRA",
+          "numero": "142",
+          "foil": true,
+          "nome": "Null Summoner",
+          "preco": 0.9
+        },
+        {
+          "codigo": "FRA",
+          "numero": "162",
+          "foil": true,
+          "nome": "Vindictive Triumph",
+          "preco": 2.18
+        },
+        {
+          "codigo": "FRA",
+          "numero": "200",
+          "foil": true,
+          "nome": "Liliana the Faultless",
+          "preco": 15.73
+        },
+        {
+          "codigo": "FRA",
+          "numero": "216",
+          "foil": true,
+          "nome": "Jace, Reality Sculptor",
+          "preco": 3.66
+        },
+        {
+          "codigo": "FRA",
+          "numero": "294",
+          "foil": false,
+          "nome": "Lyra, Archangel of Dawn",
+          "preco": 4.39
+        },
+        {
+          "codigo": "FRA",
+          "numero": "300",
+          "foil": false,
+          "nome": "Jace, Reality Sculptor",
+          "preco": 5.6
+        },
+        {
+          "codigo": "FRA",
+          "numero": "300",
+          "foil": false,
+          "nome": "Jace, Reality Sculptor",
+          "preco": 5.6
+        },
+        {
+          "codigo": "FRA",
+          "numero": "300",
+          "foil": true,
+          "nome": "Jace, Reality Sculptor",
+          "preco": 19.9
+        },
+        {
+          "codigo": "FRA",
+          "numero": "301",
+          "foil": false,
+          "nome": "Lyra, Tolarian Archangel",
+          "preco": 2.79
+        },
+        {
+          "codigo": "FRA",
+          "numero": "304",
+          "foil": true,
+          "nome": "Gideon the Oathless",
+          "preco": 2.59
+        },
+        {
+          "codigo": "FRA",
+          "numero": "317",
+          "foil": false,
+          "nome": "Tam, the Possibility",
+          "preco": 1.06
+        },
+        {
+          "codigo": "FRA",
+          "numero": "317",
+          "foil": false,
+          "nome": "Tam, the Possibility",
+          "preco": 1.06
+        },
+        {
+          "codigo": "FRA",
+          "numero": "320",
+          "foil": true,
+          "nome": "Karn, Argent Defender",
+          "preco": 19.88
+        },
+        {
+          "codigo": "FRA",
+          "numero": "322",
+          "foil": false,
+          "nome": "Kindred Judgment",
+          "preco": 6.72
+        },
+        {
+          "codigo": "FRA",
+          "numero": "326",
+          "foil": false,
+          "nome": "Rise of the Deathbringer",
+          "preco": 0.89
+        },
+        {
+          "codigo": "FRA",
+          "numero": "329",
+          "foil": false,
+          "nome": "Stingcaster Mage",
+          "preco": 22.83
+        },
+        {
+          "codigo": "FRA",
+          "numero": "334",
+          "foil": false,
+          "nome": "Germinate Recruits",
+          "preco": 0.81
+        },
+        {
+          "codigo": "FRA",
+          "numero": "334",
+          "foil": false,
+          "nome": "Germinate Recruits",
+          "preco": 0.81
+        },
+        {
+          "codigo": "FRA",
+          "numero": "342",
+          "foil": false,
+          "nome": "Sanctum Lurker",
+          "preco": 3.67
+        },
+        {
+          "codigo": "FRA",
+          "numero": "342",
+          "foil": true,
+          "nome": "Sanctum Lurker",
+          "preco": 7.46
+        },
+        {
+          "codigo": "FRA",
+          "numero": "343",
+          "foil": true,
+          "nome": "Vraska's Final Mercy",
+          "preco": 4.86
+        },
+        {
+          "codigo": "FRA",
+          "numero": "344",
+          "foil": false,
+          "nome": "Master of Barbs",
+          "preco": 0.91
+        },
+        {
+          "codigo": "FRA",
+          "numero": "345",
+          "foil": false,
+          "nome": "Gardenize",
+          "preco": 2.97
+        },
+        {
+          "codigo": "FRA",
+          "numero": "345",
+          "foil": false,
+          "nome": "Gardenize",
+          "preco": 2.97
+        },
+        {
+          "codigo": "FRA",
+          "numero": "349",
+          "foil": true,
+          "nome": "Denzilore Fatehold",
+          "preco": 17.75
+        },
+        {
+          "codigo": "FRA",
+          "numero": "351",
+          "foil": false,
+          "nome": "Ingris Stingerquill",
+          "preco": 23
+        },
+        {
+          "codigo": "FRA",
+          "numero": "355",
+          "foil": false,
+          "nome": "Solitary Cell",
+          "preco": 0.61
+        },
+        {
+          "codigo": "FRA",
+          "numero": "355",
+          "foil": false,
+          "nome": "Solitary Cell",
+          "preco": 0.61
+        },
+        {
+          "codigo": "FRA",
+          "numero": "356",
+          "foil": false,
+          "nome": "Stinging Vitriol",
+          "preco": 0.81
+        },
+        {
+          "codigo": "FRA",
+          "numero": "359",
+          "foil": true,
+          "nome": "Flickering Hound",
+          "preco": 18.51
+        },
+        {
+          "codigo": "FRA",
+          "numero": "364",
+          "foil": false,
+          "nome": "Extrapolate the Impossible",
+          "preco": 0.73
+        },
+        {
+          "codigo": "FRA",
+          "numero": "367",
+          "foil": false,
+          "nome": "Ajani's Anguish",
+          "preco": 3.6
+        },
+        {
+          "codigo": "FRA",
+          "numero": "368",
+          "foil": true,
+          "nome": "Draconic Visitor",
+          "preco": 14
+        },
+        {
+          "codigo": "FRA",
+          "numero": "371",
+          "foil": false,
+          "nome": "Identity Echo",
+          "preco": 1.88
+        },
+        {
+          "codigo": "FRA",
+          "numero": "376",
+          "foil": false,
+          "nome": "Solarium Sentry",
+          "preco": 0.69
+        },
+        {
+          "codigo": "FRA",
+          "numero": "377",
+          "foil": false,
+          "nome": "Vindictive Triumph",
+          "preco": 1.05
+        },
+        {
+          "codigo": "FRA",
+          "numero": "380",
+          "foil": false,
+          "nome": "Roiling Canopy",
+          "preco": 3.25
+        },
+        {
+          "codigo": "FRA",
+          "numero": "397",
+          "foil": false,
+          "nome": "Praia Deserta / Deserted Beach",
+          "preco": 6.23
+        },
+        {
+          "codigo": "FRA",
+          "numero": "399",
+          "foil": true,
+          "nome": "Campos Baldios / Overgrown Farmland",
+          "preco": 6.06
+        },
+        {
+          "codigo": "FRA",
+          "numero": "399",
+          "foil": false,
+          "nome": "Campos Baldios / Overgrown Farmland",
+          "preco": 4.73
+        },
+        {
+          "codigo": "FRA",
+          "numero": "399",
+          "foil": false,
+          "nome": "Campos Baldios / Overgrown Farmland",
+          "preco": 4.73
+        },
+        {
+          "codigo": "FRA",
+          "numero": "403",
+          "foil": true,
+          "nome": "Emrakul, the Exigent Doom",
+          "preco": 281.86
+        },
+        {
+          "codigo": "FRA",
+          "numero": "426",
+          "foil": false,
+          "nome": "Variable Chaser // Arc of Fortune",
+          "preco": 8.46
+        },
+        {
+          "codigo": "FRA",
+          "numero": "431",
+          "foil": false,
+          "nome": "Codie, Ravenous Codex",
+          "preco": 17.99
+        },
+        {
+          "codigo": "FRA",
+          "numero": "382",
+          "foil": true,
+          "nome": "Planície / Plains",
+          "preco": 2.19
+        },
+        {
+          "codigo": "FRA",
+          "numero": "383",
+          "foil": true,
+          "nome": "Planície / Plains",
+          "preco": 1.99
+        },
+        {
+          "codigo": "FRA",
+          "numero": "384",
+          "foil": true,
+          "nome": "Planície / Plains",
+          "preco": 1.7
+        },
+        {
+          "codigo": "FRA",
+          "numero": "386",
+          "foil": true,
+          "nome": "Ilha / Island",
+          "preco": 2.4
+        },
+        {
+          "codigo": "FRA",
+          "numero": "387",
+          "foil": true,
+          "nome": "Ilha / Island",
+          "preco": 1.98
+        },
+        {
+          "codigo": "FRA",
+          "numero": "389",
+          "foil": true,
+          "nome": "Pântano / Swamp",
+          "preco": 2.85
+        },
+        {
+          "codigo": "FRA",
+          "numero": "390",
+          "foil": true,
+          "nome": "Pântano / Swamp",
+          "preco": 2.03
+        },
+        {
+          "codigo": "FRA",
+          "numero": "391",
+          "foil": true,
+          "nome": "Montanha / Mountain",
+          "preco": 2.95
+        },
+        {
+          "codigo": "FRA",
+          "numero": "392",
+          "foil": true,
+          "nome": "Montanha / Mountain",
+          "preco": 2.94
+        },
+        {
+          "codigo": "FRA",
+          "numero": "393",
+          "foil": true,
+          "nome": "Montanha / Mountain",
+          "preco": 2.93
+        },
+        {
+          "codigo": "FRA",
+          "numero": "394",
+          "foil": true,
+          "nome": "Floresta / Forest",
+          "preco": 2.39
+        },
+        {
+          "codigo": "FRA",
+          "numero": "396",
+          "foil": true,
+          "nome": "Floresta / Forest",
+          "preco": 2.06
+        },
+        {
+          "codigo": "FRA",
+          "numero": "334",
+          "foil": true,
+          "nome": "Germinate Recruits",
+          "preco": 0.99
+        },
+        {
+          "codigo": "FRA",
+          "numero": "154",
+          "foil": true,
+          "nome": "Tenured Tethermage",
+          "preco": 0.72
+        },
+        {
+          "codigo": "FRA",
+          "numero": "111",
+          "foil": true,
+          "nome": "Puppet Crafting",
+          "preco": 1.8
+        },
+        {
+          "codigo": "FRA",
+          "numero": "24",
+          "foil": true,
+          "nome": "Your Fate Ends Here",
+          "preco": 0.32
+        },
+        {
+          "codigo": "FRA",
+          "numero": "24",
+          "foil": true,
+          "nome": "Your Fate Ends Here",
+          "preco": 0.32
+        },
+        {
+          "codigo": "FRA",
+          "numero": "25",
+          "foil": true,
+          "nome": "Countersculpt",
+          "preco": 0.34
+        },
+        {
+          "codigo": "FRA",
+          "numero": "25",
+          "foil": true,
+          "nome": "Countersculpt",
+          "preco": 0.34
+        },
+        {
+          "codigo": "FRA",
+          "numero": "36",
+          "foil": true,
+          "nome": "Precise Redaction",
+          "preco": 0.54
+        },
+        {
+          "codigo": "FRA",
+          "numero": "58",
+          "foil": true,
+          "nome": "Multiply by Zero",
+          "preco": 0.57
+        },
+        {
+          "codigo": "FRA",
+          "numero": "62",
+          "foil": true,
+          "nome": "Rewrite Regrets",
+          "preco": 0.5
+        },
+        {
+          "codigo": "FRA",
+          "numero": "82",
+          "foil": true,
+          "nome": "Essence Burn",
+          "preco": 0.35
+        },
+        {
+          "codigo": "FRA",
+          "numero": "84",
+          "foil": true,
+          "nome": "Fulminous Forte",
+          "preco": 0.35
+        },
+        {
+          "codigo": "FRA",
+          "numero": "102",
+          "foil": true,
+          "nome": "Flourishing Grapple",
+          "preco": 0.32
+        },
+        {
+          "codigo": "FRA",
+          "numero": "112",
+          "foil": true,
+          "nome": "Restore with Empathy",
+          "preco": 0.37
+        },
+        {
+          "codigo": "FRA",
+          "numero": "151",
+          "foil": true,
+          "nome": "Stingerquill Voxmancer // Vicious Verse",
+          "preco": 0.46
+        },
+        {
+          "codigo": "FRA",
+          "numero": "124",
+          "foil": true,
+          "nome": "Bloombrute",
+          "preco": 0.29
+        },
+        {
+          "codigo": "FRA",
+          "numero": "126",
+          "foil": true,
+          "nome": "Clash of Elements",
+          "preco": 0.33
+        },
+        {
+          "codigo": "FRA",
+          "numero": "136",
+          "foil": true,
+          "nome": "Grim Repriser",
+          "preco": 0.44
+        },
+        {
+          "codigo": "FRA",
+          "numero": "138",
+          "foil": true,
+          "nome": "Konstrari Charm",
+          "preco": 0.34
+        },
+        {
+          "codigo": "FRA",
+          "numero": "141",
+          "foil": true,
+          "nome": "Mind Meanderer",
+          "preco": 0.35
+        },
+        {
+          "codigo": "FRA",
+          "numero": "143",
+          "foil": true,
+          "nome": "Paradox Shaper // Omit Variables",
+          "preco": 0.37
+        },
+        {
+          "codigo": "FRA",
+          "numero": "146",
+          "foil": true,
+          "nome": "Prudent Fateseer // Peer Review",
+          "preco": 0.3
+        },
+        {
+          "codigo": "FRA",
+          "numero": "146",
+          "foil": true,
+          "nome": "Prudent Fateseer // Peer Review",
+          "preco": 0.3
+        },
+        {
+          "codigo": "FRA",
+          "numero": "158",
+          "foil": true,
+          "nome": "Twisted Fates",
+          "preco": 0.34
+        },
+        {
+          "codigo": "FRA",
+          "numero": "167",
+          "foil": true,
+          "nome": "Archive Arbiter",
+          "preco": 0.23
+        },
+        {
+          "codigo": "FRA",
+          "numero": "197",
+          "foil": true,
+          "nome": "Ghalta the Immovable",
+          "preco": 0.63
+        },
+        {
+          "codigo": "FRA",
+          "numero": "202",
+          "foil": true,
+          "nome": "Rescue Girl, First Responder",
+          "preco": 0.34
+        },
+        {
+          "codigo": "FRA",
+          "numero": "203",
+          "foil": true,
+          "nome": "Saheeli, Consul of Oversight",
+          "preco": 0.23
+        },
+        {
+          "codigo": "FRA",
+          "numero": "209",
+          "foil": true,
+          "nome": "Yoshimaru, Beloved Companion",
+          "preco": 0.42
+        },
+        {
+          "codigo": "FRA",
+          "numero": "213",
+          "foil": true,
+          "nome": "Fblthp, Impossibly Lost",
+          "preco": 0.56
+        },
+        {
+          "codigo": "FRA",
+          "numero": "215",
+          "foil": true,
+          "nome": "Hapatra, the Desert Frost",
+          "preco": 0.59
+        },
+        {
+          "codigo": "FRA",
+          "numero": "222",
+          "foil": true,
+          "nome": "Traxos, Academy Guardian",
+          "preco": 0.44
+        },
+        {
+          "codigo": "FRA",
+          "numero": "223",
+          "foil": true,
+          "nome": "Way of the Cryomancer",
+          "preco": 0.56
+        },
+        {
+          "codigo": "FRA",
+          "numero": "224",
+          "foil": true,
+          "nome": "Way of the Mind Sculptor",
+          "preco": 0.55
+        },
+        {
+          "codigo": "FRA",
+          "numero": "232",
+          "foil": true,
+          "nome": "Loot, the Anomaly",
+          "preco": 0.71
+        },
+        {
+          "codigo": "FRA",
+          "numero": "234",
+          "foil": true,
+          "nome": "Massacre Girl, Most Wanted",
+          "preco": 0.55
+        },
+        {
+          "codigo": "FRA",
+          "numero": "238",
+          "foil": true,
+          "nome": "Way of the Deathbringer",
+          "preco": 0.34
+        },
+        {
+          "codigo": "FRA",
+          "numero": "241",
+          "foil": true,
+          "nome": "Yargle, Glutão de Urborg / Yargle, Glutton of Urborg",
+          "preco": 0.22
+        },
+        {
+          "codigo": "FRA",
+          "numero": "247",
+          "foil": true,
+          "nome": "Kiora of Fire and Ashes",
+          "preco": 0.53
+        },
+        {
+          "codigo": "FRA",
+          "numero": "249",
+          "foil": true,
+          "nome": "Marwyn, the Clearcutter",
+          "preco": 0.47
+        },
+        {
+          "codigo": "FRA",
+          "numero": "250",
+          "foil": true,
+          "nome": "Pia, Determined Rebuilder",
+          "preco": 0.43
+        },
+        {
+          "codigo": "FRA",
+          "numero": "254",
+          "foil": true,
+          "nome": "Way of the Pyromancer",
+          "preco": 0.63
+        },
+        {
+          "codigo": "FRA",
+          "numero": "258",
+          "foil": true,
+          "nome": "Fblthp, Knows the Way",
+          "preco": 0.6
+        },
+        {
+          "codigo": "FRA",
+          "numero": "260",
+          "foil": true,
+          "nome": "Ghalta the Unstoppable",
+          "preco": 0.83
+        },
+        {
+          "codigo": "FRA",
+          "numero": "262",
+          "foil": true,
+          "nome": "Loot, the Nexus",
+          "preco": 0.83
+        },
+        {
+          "codigo": "FRA",
+          "numero": "263",
+          "foil": true,
+          "nome": "Marwyn, the Preserver",
+          "preco": 0.81
+        },
+        {
+          "codigo": "FRA",
+          "numero": "264",
+          "foil": true,
+          "nome": "Pia, Aether Ascetic",
+          "preco": 8
+        },
+        {
+          "codigo": "FRA",
+          "numero": "267",
+          "foil": true,
+          "nome": "Way of the Paradox",
+          "preco": 0.77
+        },
+        {
+          "codigo": "FRA",
+          "numero": "268",
+          "foil": true,
+          "nome": "Way of the Wildspeaker",
+          "preco": 0.45
+        },
+        {
+          "codigo": "FRA",
+          "numero": "269",
+          "foil": true,
+          "nome": "Yoshimaru, Scrappy Stray",
+          "preco": 0.65
+        },
+        {
+          "codigo": "FRA",
+          "numero": "271",
+          "foil": true,
+          "nome": "Hapatra, the Desert Fang",
+          "preco": 0.57
+        },
+        {
+          "codigo": "FRA",
+          "numero": "273",
+          "foil": true,
+          "nome": "Kiora of Salt and Sand",
+          "preco": 0.57
+        },
+        {
+          "codigo": "FRA",
+          "numero": "273",
+          "foil": true,
+          "nome": "Kiora of Salt and Sand",
+          "preco": 0.57
+        },
+        {
+          "codigo": "FRA",
+          "numero": "275",
+          "foil": true,
+          "nome": "Saheeli, Jewel of Avishkar",
+          "preco": 0.34
+        },
+        {
+          "codigo": "FRA",
+          "numero": "275",
+          "foil": true,
+          "nome": "Saheeli, Jewel of Avishkar",
+          "preco": 0.34
+        },
+        {
+          "codigo": "FRA",
+          "numero": "280",
+          "foil": true,
+          "nome": "Traxos, Scourge Eternal",
+          "preco": 0.33
+        },
+        {
+          "codigo": "FRA",
+          "numero": "295",
+          "foil": true,
+          "nome": "Teyo, Lightshield Expert",
+          "preco": 0.4
+        },
+        {
+          "codigo": "FRA",
+          "numero": "296",
+          "foil": true,
+          "nome": "Thalia, the Survivor",
+          "preco": 1.54
+        },
+        {
+          "codigo": "FRA",
+          "numero": "299",
+          "foil": true,
+          "nome": "Geist of Saint Thalia",
+          "preco": 31.98
+        },
+        {
+          "codigo": "FRA",
+          "numero": "299",
+          "foil": true,
+          "nome": "Geist of Saint Thalia",
+          "preco": 31.98
+        },
+        {
+          "codigo": "FRA",
+          "numero": "306",
+          "foil": true,
+          "nome": "Teyo, Diamondblade Mage",
+          "preco": 0.44
+        },
+        {
+          "codigo": "FRA",
+          "numero": "361",
+          "foil": true,
+          "nome": "Refute Destiny",
+          "preco": 2.14
+        },
+        {
+          "codigo": "FRA",
+          "numero": "366",
+          "foil": true,
+          "nome": "Terminal Criticism",
+          "preco": 0.77
+        },
+        {
+          "codigo": "FRA",
+          "numero": "2",
+          "foil": true,
+          "nome": "Academic Ascent",
+          "preco": 0.14
+        },
+        {
+          "codigo": "FRA",
+          "numero": "4",
+          "foil": true,
+          "nome": "Campus Crier",
+          "preco": 0.21
+        },
+        {
+          "codigo": "FRA",
+          "numero": "10",
+          "foil": true,
+          "nome": "Graft Surgeon",
+          "preco": 0.22
+        },
+        {
+          "codigo": "FRA",
+          "numero": "15",
+          "foil": true,
+          "nome": "Memory Trap",
+          "preco": 0.22
+        },
+        {
+          "codigo": "FRA",
+          "numero": "21",
+          "foil": true,
+          "nome": "Shatterwing Pegasus",
+          "preco": 0.2
+        },
+        {
+          "codigo": "FRA",
+          "numero": "22",
+          "foil": true,
+          "nome": "Surgical Precision",
+          "preco": 0.31
+        },
+        {
+          "codigo": "FRA",
+          "numero": "27",
+          "foil": true,
+          "nome": "Cryotheory Adept",
+          "preco": 0.2
+        },
+        {
+          "codigo": "FRA",
+          "numero": "30",
+          "foil": true,
+          "nome": "Icy Reception",
+          "preco": 0.21
+        },
+        {
+          "codigo": "FRA",
+          "numero": "31",
+          "foil": true,
+          "nome": "Infinite Coursework",
+          "preco": 0.2
+        },
+        {
+          "codigo": "FRA",
+          "numero": "37",
+          "foil": true,
+          "nome": "Protege's Awakening",
+          "preco": 0.27
+        },
+        {
+          "codigo": "FRA",
+          "numero": "38",
+          "foil": true,
+          "nome": "Seasoned Cryomancer",
+          "preco": 0.34
+        },
+        {
+          "codigo": "FRA",
+          "numero": "42",
+          "foil": true,
+          "nome": "Surveillance Phantasm",
+          "preco": 0.17
+        },
+        {
+          "codigo": "FRA",
+          "numero": "46",
+          "foil": true,
+          "nome": "Esconjurar / Unsummon",
+          "preco": 0.2
+        },
+        {
+          "codigo": "FRA",
+          "numero": "51",
+          "foil": true,
+          "nome": "Cast Away Doubt",
+          "preco": 0.25
+        },
+        {
+          "codigo": "FRA",
+          "numero": "56",
+          "foil": true,
+          "nome": "Último Suspiro / Last Gasp",
+          "preco": 0.15
+        },
+        {
+          "codigo": "FRA",
+          "numero": "60",
+          "foil": true,
+          "nome": "Rampart Hunter",
+          "preco": 0.22
+        },
+        {
+          "codigo": "FRA",
+          "numero": "61",
+          "foil": true,
+          "nome": "Rank Rat",
+          "preco": 0.2
+        },
+        {
+          "codigo": "FRA",
+          "numero": "65",
+          "foil": true,
+          "nome": "Screeching Soulbreaker",
+          "preco": 0.2
+        },
+        {
+          "codigo": "FRA",
+          "numero": "67",
+          "foil": true,
+          "nome": "Solve for Disappointment",
+          "preco": 0.2
+        },
+        {
+          "codigo": "FRA",
+          "numero": "69",
+          "foil": true,
+          "nome": "Theoretical Necromancer",
+          "preco": 0.2
+        },
+        {
+          "codigo": "FRA",
+          "numero": "75",
+          "foil": true,
+          "nome": "Escalada Flamejante / Blazing Crescendo",
+          "preco": 0.2
+        },
+        {
+          "codigo": "FRA",
+          "numero": "76",
+          "foil": true,
+          "nome": "Chandra's Emberling",
+          "preco": 0.27
+        },
+        {
+          "codigo": "FRA",
+          "numero": "85",
+          "foil": true,
+          "nome": "Hallway Heckler // Vicious Verse",
+          "preco": 0.2
+        },
+        {
+          "codigo": "FRA",
+          "numero": "86",
+          "foil": true,
+          "nome": "Heartstring Puller",
+          "preco": 0.2
+        },
+        {
+          "codigo": "FRA",
+          "numero": "89",
+          "foil": true,
+          "nome": "No Admittance",
+          "preco": 0.3
+        },
+        {
+          "codigo": "FRA",
+          "numero": "92",
+          "foil": true,
+          "nome": "Skilled Battlecarver",
+          "preco": 0.21
+        },
+        {
+          "codigo": "FRA",
+          "numero": "94",
+          "foil": true,
+          "nome": "Tether Technician",
+          "preco": 0.2
+        },
+        {
+          "codigo": "FRA",
+          "numero": "96",
+          "foil": true,
+          "nome": "Wrath of the Bloodmane",
+          "preco": 0.2
+        },
+        {
+          "codigo": "FRA",
+          "numero": "97",
+          "foil": true,
+          "nome": "Arcane Amphisbaena",
+          "preco": 0.31
+        },
+        {
+          "codigo": "FRA",
+          "numero": "98",
+          "foil": true,
+          "nome": "Bestial Incursion",
+          "preco": 0.2
+        },
+        {
+          "codigo": "FRA",
+          "numero": "99",
+          "foil": true,
+          "nome": "Budding Insurgent",
+          "preco": 0.19
+        },
+        {
+          "codigo": "FRA",
+          "numero": "101",
+          "foil": true,
+          "nome": "Compel Brutality",
+          "preco": 0.3
+        },
+        {
+          "codigo": "FRA",
+          "numero": "104",
+          "foil": true,
+          "nome": "Greenhouse Propagator",
+          "preco": 0.27
+        },
+        {
+          "codigo": "FRA",
+          "numero": "109",
+          "foil": true,
+          "nome": "Inspired Tethermage",
+          "preco": 0.27
+        },
+        {
+          "codigo": "FRA",
+          "numero": "117",
+          "foil": true,
+          "nome": "Tethermage's Advantage",
+          "preco": 0.2
+        },
+        {
+          "codigo": "FRA",
+          "numero": "123",
+          "foil": true,
+          "nome": "Blessed Ghoul",
+          "preco": 0.28
+        },
+        {
+          "codigo": "FRA",
+          "numero": "125",
+          "foil": true,
+          "nome": "Charge the Sanctum",
+          "preco": 0.31
+        },
+        {
+          "codigo": "FRA",
+          "numero": "133",
+          "foil": true,
+          "nome": "Fatehold Chronologist // Peer Review",
+          "preco": 0.31
+        },
+        {
+          "codigo": "FRA",
+          "numero": "139",
+          "foil": true,
+          "nome": "Konstrari Improviser // Soul Tether",
+          "preco": 0.22
+        },
+        {
+          "codigo": "FRA",
+          "numero": "164",
+          "foil": true,
+          "nome": "Whiplash Wordsmith // Vicious Verse",
+          "preco": 0.2
+        },
+        {
+          "codigo": "FRA",
+          "numero": "166",
+          "foil": true,
+          "nome": "Afterthought Sentry",
+          "preco": 0.21
+        },
+        {
+          "codigo": "FRA",
+          "numero": "177",
+          "foil": true,
+          "nome": "Fatehold Annex",
+          "preco": 0.27
+        },
+        {
+          "codigo": "FRA",
+          "numero": "178",
+          "foil": true,
+          "nome": "Formidable Commons",
+          "preco": 0.2
+        },
+        {
+          "codigo": "FRA",
+          "numero": "183",
+          "foil": true,
+          "nome": "Konstrari Annex",
+          "preco": 0.2
+        },
+        {
+          "codigo": "FRA",
+          "numero": "184",
+          "foil": true,
+          "nome": "Meticulous Commons",
+          "preco": 0.21
+        },
+        {
+          "codigo": "FRA",
+          "numero": "188",
+          "foil": true,
+          "nome": "Room of Refuge",
+          "preco": 0.28
+        },
+        {
+          "codigo": "FRA",
+          "numero": "190",
+          "foil": true,
+          "nome": "Stingerquill Annex",
+          "preco": 0.3
+        },
+        {
+          "codigo": "FRA",
+          "numero": "191",
+          "foil": true,
+          "nome": "Theorist's Sanctum",
+          "preco": 0.22
+        },
+        {
+          "codigo": "TFRA",
+          "numero": "8",
+          "foil": true,
+          "nome": "Beast 4/4 // Sculpture Treasure 1/1",
+          "preco": 2.54
+        },
+        {
+          "codigo": "TFRA",
+          "numero": "5",
+          "foil": true,
+          "nome": "Jace (#05)",
+          "preco": 5
+        },
+        {
+          "codigo": "TFRA",
+          "numero": "6",
+          "foil": true,
+          "nome": "Leviathan 8/8 // Beast 4/4",
+          "preco": 6.37
+        },
+        {
+          "codigo": "TFRA",
+          "numero": "5",
+          "foil": true,
+          "nome": "Jace (#05)",
+          "preco": 5
+        },
+        {
+          "codigo": "TFRA",
+          "numero": "13",
+          "foil": true,
+          "nome": "Sculpture Treasure 1/1",
+          "preco": 5.2
+        },
+        {
+          "codigo": "TFRA",
+          "numero": "7",
+          "foil": true,
+          "nome": "Dragon 5/5 // Treasure (#15)",
+          "preco": 18
+        },
+        {
+          "codigo": "TFRA",
+          "numero": "6",
+          "foil": true,
+          "nome": "Leviathan 8/8 // Beast 4/4",
+          "preco": 6.37
+        },
+        {
+          "codigo": "TFRA",
+          "numero": "1",
+          "foil": true,
+          "nome": "Cadet 2/2 // Beast 4/4",
+          "preco": 2.54
+        },
+        {
+          "codigo": "TFRA",
+          "numero": "3",
+          "foil": true,
+          "nome": "Angel 3/3 // Beast 4/4",
+          "preco": 3.6
+        },
+        {
+          "codigo": "TFRA",
+          "numero": "1",
+          "foil": true,
+          "nome": "Cadet 2/2 // Beast 4/4",
+          "preco": 2.54
+        },
+        {
+          "codigo": "TFRA",
+          "numero": "8",
+          "foil": true,
+          "nome": "Beast 4/4 // Sculpture Treasure 1/1",
+          "preco": 2.54
+        },
+        {
+          "codigo": "TFRA",
+          "numero": "15",
+          "foil": true,
+          "nome": "Tesouro (#15) / Treasure (#15)",
+          "preco": 10
+        },
+        {
+          "codigo": "TKFRC",
+          "numero": "11",
+          "foil": true,
+          "nome": "Citizen 1/1 // The Monarch (#17)",
+          "preco": 25
+        },
+        {
+          "codigo": "TKFRC",
+          "numero": "16",
+          "foil": true,
+          "nome": "Phyrexian Mite 1/1",
+          "preco": null
+        }
+      ],
+      "guilherme": [
+        {
+          "codigo": "AFRA",
+          "numero": "43",
+          "foil": false,
+          "nome": "Null Summoner",
+          "preco": null
+        },
+        {
+          "codigo": "TFRA",
+          "numero": "1 // 5",
+          "foil": false,
+          "nome": "Cadet 2/2 // Jace",
+          "preco": null
+        },
+        {
+          "codigo": "TFRA",
+          "numero": "1 // 5",
+          "foil": false,
+          "nome": "Cadet 2/2 // Jace",
+          "preco": null
+        },
+        {
+          "codigo": "TFRA",
+          "numero": "11 // 14",
+          "foil": false,
+          "nome": "Heartwood (#11) // Thopter 1/1",
+          "preco": null
+        },
+        {
+          "codigo": "TFRA",
+          "numero": "11 // 14",
+          "foil": false,
+          "nome": "Heartwood (#11) // Thopter 1/1",
+          "preco": null
+        },
+        {
+          "codigo": "TFRA",
+          "numero": "11 // 14",
+          "foil": true,
+          "nome": "Heartwood (#11) // Thopter 1/1",
+          "preco": null
+        },
+        {
+          "codigo": "FRA",
+          "numero": "1",
+          "foil": false,
+          "nome": "Emrakul, the Exigent Doom",
+          "preco": 43.7
+        },
+        {
+          "codigo": "FRA",
+          "numero": "2",
+          "foil": false,
+          "nome": "Academic Ascent",
+          "preco": 0.1
+        },
+        {
+          "codigo": "FRA",
+          "numero": "4",
+          "foil": false,
+          "nome": "Campus Crier",
+          "preco": 0.09
+        },
+        {
+          "codigo": "FRA",
+          "numero": "6",
+          "foil": true,
+          "nome": "Fateshaper Aspirant",
+          "preco": 0.13
+        },
+        {
+          "codigo": "FRA",
+          "numero": "10",
+          "foil": false,
+          "nome": "Graft Surgeon",
+          "preco": 0.13
+        },
+        {
+          "codigo": "FRA",
+          "numero": "16",
+          "foil": false,
+          "nome": "Predictive Preparations",
+          "preco": 0.13
+        },
+        {
+          "codigo": "FRA",
+          "numero": "22",
+          "foil": false,
+          "nome": "Surgical Precision",
+          "preco": 0.15
+        },
+        {
+          "codigo": "FRA",
+          "numero": "23",
+          "foil": false,
+          "nome": "Unflinching Hortimancer",
+          "preco": 0.16
+        },
+        {
+          "codigo": "FRA",
+          "numero": "23",
+          "foil": false,
+          "nome": "Unflinching Hortimancer",
+          "preco": 0.16
+        },
+        {
+          "codigo": "FRA",
+          "numero": "27",
+          "foil": true,
+          "nome": "Cryotheory Adept",
+          "preco": 0.14
+        },
+        {
+          "codigo": "FRA",
+          "numero": "29",
+          "foil": true,
+          "nome": "Divining Duelist",
+          "preco": 0.09
+        },
+        {
+          "codigo": "FRA",
+          "numero": "33",
+          "foil": false,
+          "nome": "Mindseeker Oculus",
+          "preco": 0.09
+        },
+        {
+          "codigo": "FRA",
+          "numero": "34",
+          "foil": false,
+          "nome": "Perfected Theory",
+          "preco": 0.2
+        },
+        {
+          "codigo": "FRA",
+          "numero": "35",
+          "foil": false,
+          "nome": "Plan for All Outcomes",
+          "preco": 0.11
+        },
+        {
+          "codigo": "FRA",
+          "numero": "36",
+          "foil": true,
+          "nome": "Precise Redaction",
+          "preco": 0.21
+        },
+        {
+          "codigo": "FRA",
+          "numero": "39",
+          "foil": false,
+          "nome": "Semester Foreseer",
+          "preco": 0.09
+        },
+        {
+          "codigo": "FRA",
+          "numero": "42",
+          "foil": false,
+          "nome": "Surveillance Phantasm",
+          "preco": 0.09
+        },
+        {
+          "codigo": "FRA",
+          "numero": "43",
+          "foil": false,
+          "nome": "The Theorist, Jace Beleren",
+          "preco": 279.3
+        },
+        {
+          "codigo": "FRA",
+          "numero": "45",
+          "foil": false,
+          "nome": "Undulating Witness",
+          "preco": 0.13
+        },
+        {
+          "codigo": "FRA",
+          "numero": "45",
+          "foil": false,
+          "nome": "Undulating Witness",
+          "preco": 0.13
+        },
+        {
+          "codigo": "FRA",
+          "numero": "48",
+          "foil": false,
+          "nome": "Apex Witchstalker",
+          "preco": 0.09
+        },
+        {
+          "codigo": "FRA",
+          "numero": "56",
+          "foil": false,
+          "nome": "Last Gasp",
+          "preco": 0.09
+        },
+        {
+          "codigo": "FRA",
+          "numero": "60",
+          "foil": false,
+          "nome": "Rampart Hunter",
+          "preco": 0.09
+        },
+        {
+          "codigo": "FRA",
+          "numero": "70",
+          "foil": false,
+          "nome": "Void Extrapolator",
+          "preco": 0.14
+        },
+        {
+          "codigo": "FRA",
+          "numero": "75",
+          "foil": false,
+          "nome": "Blaze Crescendo",
+          "preco": 0.08
+        },
+        {
+          "codigo": "FRA",
+          "numero": "77",
+          "foil": true,
+          "nome": "Command the Stage",
+          "preco": 0.1
+        },
+        {
+          "codigo": "FRA",
+          "numero": "84",
+          "foil": false,
+          "nome": "Fulminous Forte",
+          "preco": 0.19
+        },
+        {
+          "codigo": "FRA",
+          "numero": "85",
+          "foil": false,
+          "nome": "Hallway Heckler",
+          "preco": 0.13
+        },
+        {
+          "codigo": "FRA",
+          "numero": "86",
+          "foil": false,
+          "nome": "Heartstring Puller",
+          "preco": 0.13
+        },
+        {
+          "codigo": "FRA",
+          "numero": "86",
+          "foil": false,
+          "nome": "Heartstring Puller",
+          "preco": 0.13
+        },
+        {
+          "codigo": "FRA",
+          "numero": "88",
+          "foil": false,
+          "nome": "Master of Barbs",
+          "preco": 1.5
+        },
+        {
+          "codigo": "FRA",
+          "numero": "88",
+          "foil": true,
+          "nome": "Master of Barbs",
+          "preco": 1.5
+        },
+        {
+          "codigo": "FRA",
+          "numero": "89",
+          "foil": false,
+          "nome": "No Admittance",
+          "preco": 0.1
+        },
+        {
+          "codigo": "FRA",
+          "numero": "89",
+          "foil": true,
+          "nome": "No Admittance",
+          "preco": 0.1
+        },
+        {
+          "codigo": "FRA",
+          "numero": "92",
+          "foil": false,
+          "nome": "Skilled Battlecarver",
+          "preco": 0.14
+        },
+        {
+          "codigo": "FRA",
+          "numero": "94",
+          "foil": false,
+          "nome": "Tether Technician",
+          "preco": 0.13
+        },
+        {
+          "codigo": "FRA",
+          "numero": "97",
+          "foil": false,
+          "nome": "Arcane Amphisbaena",
+          "preco": 0.14
+        },
+        {
+          "codigo": "FRA",
+          "numero": "97",
+          "foil": false,
+          "nome": "Arcane Amphisbaena",
+          "preco": 0.14
+        },
+        {
+          "codigo": "FRA",
+          "numero": "98",
+          "foil": true,
+          "nome": "Bestial Incursion",
+          "preco": 0.14
+        },
+        {
+          "codigo": "FRA",
+          "numero": "99",
+          "foil": false,
+          "nome": "Budding Insurgent",
+          "preco": 0.13
+        },
+        {
+          "codigo": "FRA",
+          "numero": "104",
+          "foil": true,
+          "nome": "Greenhouse Propagator",
+          "preco": 0.14
+        },
+        {
+          "codigo": "FRA",
+          "numero": "109",
+          "foil": true,
+          "nome": "Hunter's Axe",
+          "preco": 0.14
+        },
+        {
+          "codigo": "FRA",
+          "numero": "111",
+          "foil": false,
+          "nome": "Puppet Crafting",
+          "preco": 0.34
+        },
+        {
+          "codigo": "FRA",
+          "numero": "115",
+          "foil": true,
+          "nome": "Sureshot Sower",
+          "preco": 0.08
+        },
+        {
+          "codigo": "FRA",
+          "numero": "119",
+          "foil": false,
+          "nome": "Vinelasher Adept",
+          "preco": 0.09
+        },
+        {
+          "codigo": "FRA",
+          "numero": "119",
+          "foil": false,
+          "nome": "Vinelasher Adept",
+          "preco": 0.09
+        },
+        {
+          "codigo": "FRA",
+          "numero": "120",
+          "foil": false,
+          "nome": "Wrecking Gecko",
+          "preco": 0.09
+        },
+        {
+          "codigo": "FRA",
+          "numero": "120",
+          "foil": false,
+          "nome": "Wrecking Gecko",
+          "preco": 0.09
+        },
+        {
+          "codigo": "FRA",
+          "numero": "124",
+          "foil": false,
+          "nome": "Bloombrute",
+          "preco": 0.14
+        },
+        {
+          "codigo": "FRA",
+          "numero": "125",
+          "foil": false,
+          "nome": "Charge the Sanctum",
+          "preco": 0.14
+        },
+        {
+          "codigo": "FRA",
+          "numero": "125",
+          "foil": false,
+          "nome": "Charge the Sanctum",
+          "preco": 0.14
+        },
+        {
+          "codigo": "FRA",
+          "numero": "127",
+          "foil": false,
+          "nome": "Craftwork Crusher",
+          "preco": 0.19
+        },
+        {
+          "codigo": "FRA",
+          "numero": "134",
+          "foil": false,
+          "nome": "Ferocity of the Hunt",
+          "preco": 0.14
+        },
+        {
+          "codigo": "FRA",
+          "numero": "141",
+          "foil": true,
+          "nome": "Mind Meanderer",
+          "preco": 0.2
+        },
+        {
+          "codigo": "FRA",
+          "numero": "144",
+          "foil": false,
+          "nome": "Primal Witchstalker",
+          "preco": 0.2
+        },
+        {
+          "codigo": "FRA",
+          "numero": "147",
+          "foil": false,
+          "nome": "Recursive Recruitment",
+          "preco": 0.19
+        },
+        {
+          "codigo": "FRA",
+          "numero": "151",
+          "foil": false,
+          "nome": "Stingerquill Voxmancer",
+          "preco": 0.18
+        },
+        {
+          "codigo": "FRA",
+          "numero": "153",
+          "foil": false,
+          "nome": "Tam's Resistance",
+          "preco": 0.09
+        },
+        {
+          "codigo": "FRA",
+          "numero": "153",
+          "foil": false,
+          "nome": "Tam's Resistance",
+          "preco": 0.09
+        },
+        {
+          "codigo": "FRA",
+          "numero": "156",
+          "foil": false,
+          "nome": "Theorix Metamage",
+          "preco": 0.13
+        },
+        {
+          "codigo": "FRA",
+          "numero": "160",
+          "foil": true,
+          "nome": "Vigorbloom Charm",
+          "preco": 0.29
+        },
+        {
+          "codigo": "FRA",
+          "numero": "161",
+          "foil": false,
+          "nome": "Vigorbloom Vanguard",
+          "preco": 0.2
+        },
+        {
+          "codigo": "FRA",
+          "numero": "163",
+          "foil": true,
+          "nome": "Warrior's Blades",
+          "preco": 0.14
+        },
+        {
+          "codigo": "FRA",
+          "numero": "166",
+          "foil": true,
+          "nome": "Afterthought Sentry",
+          "preco": 0.13
+        },
+        {
+          "codigo": "FRA",
+          "numero": "172",
+          "foil": false,
+          "nome": "Living Library",
+          "preco": 0.13
+        },
+        {
+          "codigo": "FRA",
+          "numero": "174",
+          "foil": false,
+          "nome": "Murmuring Volume",
+          "preco": 0.15
+        },
+        {
+          "codigo": "FRA",
+          "numero": "174",
+          "foil": true,
+          "nome": "Murmuring Volume",
+          "preco": 0.15
+        },
+        {
+          "codigo": "FRA",
+          "numero": "175",
+          "foil": false,
+          "nome": "Dedicated Commons",
+          "preco": 0.2
+        },
+        {
+          "codigo": "FRA",
+          "numero": "184",
+          "foil": false,
+          "nome": "Meticulous Commons",
+          "preco": 0.2
+        },
+        {
+          "codigo": "FRA",
+          "numero": "188",
+          "foil": false,
+          "nome": "Room of Refuge",
+          "preco": 0.17
+        },
+        {
+          "codigo": "FRA",
+          "numero": "191",
+          "foil": true,
+          "nome": "Theorist's Sanctum",
+          "preco": 2.6
+        },
+        {
+          "codigo": "FRA",
+          "numero": "203",
+          "foil": true,
+          "nome": "Saheeli, Consul of Oversight",
+          "preco": 0.13
+        },
+        {
+          "codigo": "FRA",
+          "numero": "203",
+          "foil": false,
+          "nome": "Saheeli, Consul of Oversight",
+          "preco": 0.13
+        },
+        {
+          "codigo": "FRA",
+          "numero": "205",
+          "foil": true,
+          "nome": "Thalia, the Survivor",
+          "preco": 0.37
+        },
+        {
+          "codigo": "FRA",
+          "numero": "206",
+          "foil": false,
+          "nome": "Tomik, Orzhov Lawmage",
+          "preco": 0.3
+        },
+        {
+          "codigo": "FRA",
+          "numero": "208",
+          "foil": false,
+          "nome": "Way of the Mentor",
+          "preco": 0.18
+        },
+        {
+          "codigo": "FRA",
+          "numero": "209",
+          "foil": false,
+          "nome": "Yoshimaru, Beloved Companion",
+          "preco": 0.28
+        },
+        {
+          "codigo": "FRA",
+          "numero": "214",
+          "foil": true,
+          "nome": "Geist of Saint Thalia",
+          "preco": 4
+        },
+        {
+          "codigo": "FRA",
+          "numero": "226",
+          "foil": false,
+          "nome": "Yuriko, Hope from the Shadows",
+          "preco": 0.24
+        },
+        {
+          "codigo": "FRA",
+          "numero": "228",
+          "foil": false,
+          "nome": "Gallia, Tragic Host",
+          "preco": 0.14
+        },
+        {
+          "codigo": "FRA",
+          "numero": "232",
+          "foil": false,
+          "nome": "Loot, the Anomaly",
+          "preco": 0.17
+        },
+        {
+          "codigo": "FRA",
+          "numero": "232",
+          "foil": true,
+          "nome": "Loot, the Anomaly",
+          "preco": 0.17
+        },
+        {
+          "codigo": "FRA",
+          "numero": "233",
+          "foil": false,
+          "nome": "Mabel, Bitter Recluse",
+          "preco": 0.34
+        },
+        {
+          "codigo": "FRA",
+          "numero": "235",
+          "foil": false,
+          "nome": "Proft, Sinister Mastermind",
+          "preco": 0.15
+        },
+        {
+          "codigo": "FRA",
+          "numero": "245",
+          "foil": false,
+          "nome": "Gallia, the Merrymaker",
+          "preco": 0.24
+        },
+        {
+          "codigo": "FRA",
+          "numero": "250",
+          "foil": false,
+          "nome": "Pia, Determined Rebuilder",
+          "preco": 0.18
+        },
+        {
+          "codigo": "FRA",
+          "numero": "253",
+          "foil": false,
+          "nome": "Tomik, Izzet Sparkmage",
+          "preco": 0.35
+        },
+        {
+          "codigo": "FRA",
+          "numero": "255",
+          "foil": false,
+          "nome": "Way of the Warlord",
+          "preco": 0.18
+        },
+        {
+          "codigo": "FRA",
+          "numero": "258",
+          "foil": false,
+          "nome": "Fblthp, Knows the Way",
+          "preco": 0.19
+        },
+        {
+          "codigo": "FRA",
+          "numero": "261",
+          "foil": true,
+          "nome": "Jiang Yanggu, Never Alone",
+          "preco": 0.18
+        },
+        {
+          "codigo": "FRA",
+          "numero": "262",
+          "foil": false,
+          "nome": "Loot, the Nexus",
+          "preco": 0.33
+        },
+        {
+          "codigo": "FRA",
+          "numero": "264",
+          "foil": false,
+          "nome": "Pia, Aether Ascetic",
+          "preco": 0.98
+        },
+        {
+          "codigo": "FRA",
+          "numero": "269",
+          "foil": false,
+          "nome": "Yoshimaru, Scrappy Stray",
+          "preco": 0.22
+        },
+        {
+          "codigo": "FRA",
+          "numero": "274",
+          "foil": true,
+          "nome": "Mabel, Valley Hero",
+          "preco": 0.21
+        },
+        {
+          "codigo": "FRA",
+          "numero": "275",
+          "foil": false,
+          "nome": "Saheeli, Jewel of Avishkar",
+          "preco": 0.25
+        },
+        {
+          "codigo": "FRA",
+          "numero": "275",
+          "foil": true,
+          "nome": "Saheeli, Jewel of Avishkar",
+          "preco": 0.25
+        },
+        {
+          "codigo": "FRA",
+          "numero": "277",
+          "foil": false,
+          "nome": "Vraska, Soul of Stone",
+          "preco": 1.61
+        },
+        {
+          "codigo": "FRA",
+          "numero": "323",
+          "foil": false,
+          "nome": "Return to the Light Realms",
+          "preco": 33.99
+        },
+        {
+          "codigo": "FRA",
+          "numero": "328",
+          "foil": false,
+          "nome": "Curse-Marred Demon",
+          "preco": 2.69
+        },
+        {
+          "codigo": "FRA",
+          "numero": "331",
+          "foil": false,
+          "nome": "Omnipresence",
+          "preco": 6.24
+        },
+        {
+          "codigo": "FRA",
+          "numero": "348",
+          "foil": false,
+          "nome": "Avatar of Burgeoning Echoes",
+          "preco": 17.9
+        },
+        {
+          "codigo": "FRA",
+          "numero": "353",
+          "foil": false,
+          "nome": "Null Summoner",
+          "preco": 0.63
+        },
+        {
+          "codigo": "FRA",
+          "numero": "353",
+          "foil": true,
+          "nome": "Null Summoner",
+          "preco": 0.63
+        },
+        {
+          "codigo": "FRA",
+          "numero": "371",
+          "foil": false,
+          "nome": "Identity Echo",
+          "preco": 1.88
+        },
+        {
+          "codigo": "FRA",
+          "numero": "379",
+          "foil": false,
+          "nome": "Hall of Echoes",
+          "preco": 9.9
+        },
+        {
+          "codigo": "FRA",
+          "numero": "379",
+          "foil": true,
+          "nome": "Hall of Echoes",
+          "preco": 9.9
+        },
+        {
+          "codigo": "FRA",
+          "numero": "382",
+          "foil": false,
+          "nome": "Plains (#382)",
+          "preco": 7.9
+        },
+        {
+          "codigo": "FRA",
+          "numero": "382",
+          "foil": true,
+          "nome": "Plains (#382)",
+          "preco": 7.9
+        },
+        {
+          "codigo": "FRA",
+          "numero": "383",
+          "foil": true,
+          "nome": "Plains (#383)",
+          "preco": 7.9
+        },
+        {
+          "codigo": "FRA",
+          "numero": "384",
+          "foil": true,
+          "nome": "Plains (#384)",
+          "preco": 7.9
+        },
+        {
+          "codigo": "FRA",
+          "numero": "384",
+          "foil": true,
+          "nome": "Plains (#384)",
+          "preco": 7.9
+        },
+        {
+          "codigo": "FRA",
+          "numero": "385",
+          "foil": true,
+          "nome": "Island (#385)",
+          "preco": 7.9
+        },
+        {
+          "codigo": "FRA",
+          "numero": "385",
+          "foil": true,
+          "nome": "Island (#385)",
+          "preco": 7.9
+        },
+        {
+          "codigo": "FRA",
+          "numero": "386",
+          "foil": true,
+          "nome": "Island (#386)",
+          "preco": 7.9
+        },
+        {
+          "codigo": "FRA",
+          "numero": "387",
+          "foil": true,
+          "nome": "Island (#387)",
+          "preco": 7.9
+        },
+        {
+          "codigo": "FRA",
+          "numero": "387",
+          "foil": true,
+          "nome": "Island (#387)",
+          "preco": 7.9
+        },
+        {
+          "codigo": "FRA",
+          "numero": "388",
+          "foil": false,
+          "nome": "Swamp (#388)",
+          "preco": 7.9
+        },
+        {
+          "codigo": "FRA",
+          "numero": "388",
+          "foil": true,
+          "nome": "Swamp (#388)",
+          "preco": 7.9
+        },
+        {
+          "codigo": "FRA",
+          "numero": "389",
+          "foil": true,
+          "nome": "Swamp (#389)",
+          "preco": 7.9
+        },
+        {
+          "codigo": "FRA",
+          "numero": "390",
+          "foil": true,
+          "nome": "Swamp (#390)",
+          "preco": 7.9
+        },
+        {
+          "codigo": "FRA",
+          "numero": "390",
+          "foil": true,
+          "nome": "Swamp (#390)",
+          "preco": 7.9
+        },
+        {
+          "codigo": "FRA",
+          "numero": "391",
+          "foil": true,
+          "nome": "Mountain (#391)",
+          "preco": 7.9
+        },
+        {
+          "codigo": "FRA",
+          "numero": "391",
+          "foil": true,
+          "nome": "Mountain (#391)",
+          "preco": 7.9
+        },
+        {
+          "codigo": "FRA",
+          "numero": "391",
+          "foil": true,
+          "nome": "Mountain (#391)",
+          "preco": 7.9
+        },
+        {
+          "codigo": "FRA",
+          "numero": "392",
+          "foil": true,
+          "nome": "Mountain (#392)",
+          "preco": 7.9
+        },
+        {
+          "codigo": "FRA",
+          "numero": "393",
+          "foil": true,
+          "nome": "Mountain (#393)",
+          "preco": 7.9
+        },
+        {
+          "codigo": "FRA",
+          "numero": "394",
+          "foil": false,
+          "nome": "Forest (#394)",
+          "preco": 7.9
+        },
+        {
+          "codigo": "FRA",
+          "numero": "394",
+          "foil": true,
+          "nome": "Forest (#394)",
+          "preco": 7.9
+        },
+        {
+          "codigo": "FRA",
+          "numero": "395",
+          "foil": true,
+          "nome": "Forest (#395)",
+          "preco": 7.9
+        },
+        {
+          "codigo": "FRA",
+          "numero": "396",
+          "foil": true,
+          "nome": "Forest (#396)",
+          "preco": 7.9
+        },
+        {
+          "codigo": "FRA",
+          "numero": "396",
+          "foil": true,
+          "nome": "Forest (#396)",
+          "preco": 7.9
+        },
+        {
+          "codigo": "FRA",
+          "numero": "443",
+          "foil": true,
+          "nome": "The Theorist, Jace Beleren",
+          "preco": 549.95
+        },
+        {
+          "codigo": "FRA",
+          "numero": "448",
+          "foil": true,
+          "nome": "Omnipresence",
+          "preco": 61.72
+        },
+        {
+          "codigo": "FRC",
+          "numero": "91",
+          "foil": false,
+          "nome": "Teferi's Reproach",
+          "preco": 4.71
+        },
+        {
+          "codigo": "SLD",
+          "numero": "8500",
+          "foil": true,
+          "nome": "Stubborn Denial",
+          "preco": null
+        }
+      ]
+    }
+  ],
+  "scryfall": {}
 }
