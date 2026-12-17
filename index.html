@@ -32,6 +32,7 @@ p{background:var(--surface);border-radius:var(--radius);box-shadow:0 1px 2px rgb
 <label><input type="checkbox" id="foil"> Foil</label> <button id="adicionar">Adicionar</button></p>
 <p><textarea id="bulk" rows="3" cols="50" placeholder="Vários números: 41 42 45-48"></textarea> <button id="adicionar-varios">Adicionar vários</button></p>
 <p><button id="exportar-archidekt">Exportar Archidekt</button> <button id="exportar-liga">Exportar LigaMagic</button> <span id="status"></span></p>
+<p><label>Link da coleção da LigaMagic <input id="link-colecao" size="40" placeholder="https://www.ligamagic.com.br/?view=colecao/colecao&id=..."></label> <button id="buscar-precos">Buscar preços da coleção</button></p>
 <p><button id="arquivar">Arquivar lista e começar outra</button> <a href="arquivadas.html">Listas arquivadas</a></p>
 <h2 id="titulo"></h2><p id="total"></p><table><thead><tr><th>Código</th><th>Número</th><th>Nome</th><th>Foil</th><th>Preço ref.</th><th></th></tr></thead><tbody id="lista"></tbody></table>
 <script>
@@ -41,7 +42,7 @@ const $=id=>document.getElementById(id);
 function pedirSenha(){let senha=sessionStorage.getItem("senha");if(!senha){senha=prompt("Senha de acesso");if(senha)sessionStorage.setItem("senha",senha)}return senha}
 async function carregar(){if(!pedirSenha()){$("status").textContent="Senha não informada: listas não carregadas.";return}base=await(await fetch("dados/base-precos.json")).json();
  try{dados=await(await fetch("dados/listas.json")).json()}catch(e){}
- dados.arquivadas=dados.arquivadas||[];
+ dados.arquivadas=dados.arquivadas||[];if(dados.linkColecao)$("link-colecao").value=dados.linkColecao;
  const cods=[...new Set(Object.keys(base).map(k=>k.split(" ")[0]))];
  $("codigos").innerHTML=cods.map(c=>`<option value="${c}">`).join("");render();}
 function chave(){return $("codigo").value.trim().toUpperCase()+" "+$("numero").value.trim()}
@@ -85,5 +86,22 @@ $("arquivar").onclick=async()=>{if(vendo)return;
  if(!confirm("Arquivar as listas atuais e começar outra do zero?"))return;
  dados.arquivadas.push({nome:nome.trim()||("Arquivada "+hoje),data:hoje,autores:["Diego","Guilherme"],diego:dados.diego,guilherme:dados.guilherme});
  dados.diego=[];dados.guilherme=[];render();await salvar();};
+$("buscar-precos").onclick=async()=>{const link=$("link-colecao").value.trim();
+ if(!link){$("status").textContent="Cole o link da coleção da LigaMagic primeiro.";return}
+ dados.linkColecao=link;$("status").textContent="Buscando preços na coleção…";
+ try{const r=await fetch(WORKER_URL+"?colecao="+encodeURIComponent(link));
+  const html=await r.text();
+  if(!r.ok||/Just a moment|challenges\.cloudflare/.test(html)){$("status").textContent="A LigaMagic bloqueou a leitura automática da coleção. O link ficou salvo; os preços não foram alterados.";await salvar();return}
+  const doc=new DOMParser().parseFromString(html,"text/html");
+  const linhas=[...doc.querySelectorAll("tr")].map(tr=>tr.textContent.replace(/\s+/g," ").trim()).filter(t=>/R\$/.test(t));
+  let atualizadas=0;
+  for(const listaNome of ["diego","guilherme"])for(const item of dados[listaNome]){
+   const linha=linhas.find(t=>item.nome&&t.toLowerCase().includes(item.nome.toLowerCase())&&(!item.foil||/foil/i.test(t)));
+   if(!linha)continue;
+   const valores=[...linha.matchAll(/R\$\s*([\d.]+,\d{2})/g)].map(m=>parseFloat(m[1].replace(/\./g,"").replace(",",".")));
+   if(valores.length){item.preco=Math.min(...valores);atualizadas++}}
+  render();$("status").textContent=atualizadas?atualizadas+" preços atualizados da coleção. Salvando…":"Nenhuma carta casou com a coleção; preços não alterados.";
+  await salvar();
+ }catch(e){$("status").textContent="Erro ao buscar a coleção; preços não alterados."}};
 carregar();
 </script></body></html>

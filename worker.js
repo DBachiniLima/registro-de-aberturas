@@ -5,6 +5,12 @@ export default {
   async fetch(req, env) {
     const cors = {"Access-Control-Allow-Origin":"*","Access-Control-Allow-Headers":"Content-Type,X-Senha","Access-Control-Allow-Methods":"POST,OPTIONS"};
     if (req.method === "OPTIONS") return new Response(null,{headers:cors});
+    const colecao=new URL(req.url).searchParams.get("colecao");
+    if (req.method === "GET" && colecao) {
+      if (!/^https:\/\/(www\.)?ligamagic\.com\.br\//.test(colecao)) return new Response("Link inválido",{status:400,headers:cors});
+      const r=await fetch(colecao,{headers:{"User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36","Accept-Language":"pt-BR,pt;q=0.9"}});
+      return new Response(await r.text(),{status:r.status,headers:{...cors,"Content-Type":"text/html; charset=utf-8"}});
+    }
     if (req.method !== "POST") return new Response("Método não permitido",{status:405,headers:cors});
     if (req.headers.get("X-Senha") !== env.SENHA_ACESSO) return new Response("Senha errada",{status:401,headers:cors});
     const dados = await req.json();
