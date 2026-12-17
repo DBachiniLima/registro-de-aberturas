@@ -42,8 +42,8 @@ const WORKER_URL="https://registr-de-aberturas.dblenter.workers.dev/";
 let lista="diego", dados={diego:[],guilherme:[],arquivadas:[]}, base={}, vendo=null;
 const $=id=>document.getElementById(id);
 function pedirSenha(){let senha=sessionStorage.getItem("senha");if(!senha){senha=prompt("Senha de acesso");if(senha)sessionStorage.setItem("senha",senha)}return senha}
-async function carregar(){if(!pedirSenha()){$("status").textContent="Senha não informada: listas não carregadas.";return}base=await(await fetch("dados/base-precos.json")).json();
- try{dados=await(await fetch("dados/listas.json")).json()}catch(e){}
+async function carregar(){if(!pedirSenha()){$("status").textContent="Senha não informada: listas não carregadas.";return}base=await(await fetch("dados/base-precos.json?t="+Date.now(),{cache:"no-store"})).json();
+ try{dados=await(await fetch("dados/listas.json?t="+Date.now(),{cache:"no-store"})).json()}catch(e){}
  dados.arquivadas=dados.arquivadas||[];dados.scryfall=dados.scryfall||{};if(dados.linkColecao)$("link-colecao").value=dados.linkColecao;
  const cods=new Set(Object.keys(base).map(k=>k.split(" ")[0]));
  const desenharCods=()=>{$("codigos").innerHTML=[...cods].sort().map(c=>`<option value="${c}">`).join("")};
