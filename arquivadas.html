@@ -160,7 +160,9 @@ function render(){$("aba-diego").classList.toggle("ativa",lista==="diego");$("ab
  if(!vendo){$("titulo").textContent="Selecione uma lista arquivada";$("total").textContent="";$("lista").innerHTML="";return}
  const autor=vendo.autor||(lista==="diego"?"Diego":"Guilherme");
  $("titulo").textContent="Arquivada: "+vendo.nome+" · feita por "+autor+" · arquivada em "+vendo.data+" · O que o "+autor+" abriu";
- const itens=vendo.itens||vendo[lista]||[],total=itens.reduce((s,i)=>s+(i.preco||0),0);
+ const itens=(vendo.itens||vendo[lista]||[]).map(i=>({...i,
+  categoria:i.categoria||((dados.scryfall||{})[i.codigo+" "+i.numero]||{}).categoria||""})),
+  total=itens.reduce((s,i)=>s+(i.preco||0),0);
  const visiveis=ordenarEFiltrar(itens),totalVis=visiveis.reduce((s,i)=>s+(i.preco||0),0);
  $("total").textContent=itens.length+" cartas · total de referência R$ "+total.toFixed(2).replace(".",",")+(visiveis.length!==itens.length?" · mostrando "+visiveis.length+" (R$ "+totalVis.toFixed(2).replace(".",",")+")":"");
  $("lista").innerHTML=visiveis.map(i=>`<tr><td>${esc(i.codigo)}</td><td>${esc(i.numero)}</td><td>${i.imagem?`<img src="${esc(i.imagem)}" alt="">`:""}${esc(i.nome)}${i.categoria?`<span class="categoria">${esc(i.categoria)}</span>`:""}</td><td>${i.foil?"Foil":""}</td><td>${i.preco==null?"—":"R$ "+i.preco.toFixed(2).replace(".",",")}</td></tr>`).join("");}

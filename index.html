@@ -224,8 +224,13 @@ async function salvar(payload){$("status").textContent="Salvando…";
  if(r.status===401){sessionStorage.removeItem("senha");$("status").textContent="Senha errada: nada foi salvo. Tente de novo e informe a senha.";return false}
  $("status").textContent=r.ok?"Salvo no GitHub.":"Erro ao salvar ("+r.status+"): nada foi alterado.";
  return r.ok;}catch(e){$("status").textContent="Erro ao salvar: nada foi alterado.";return false}}
+function categoriaDoItem(item){
+ return item.categoria||((dados.scryfall||{})[item.codigo+" "+item.numero]||{}).categoria||"";}
 async function adicionar(codigo,numero,foil){const b=base[codigo+" "+numero];
- if(b){const cache=dados.scryfall[codigo+" "+numero];
+ if(b){let cache=dados.scryfall[codigo+" "+numero];
+  // Mesmo na base local, completa a categoria no Scryfall (ex.: adicionar
+  // vários não passa pela prévia); se falhar, adiciona com o preço da base.
+  if(!cacheCompleto(cache))cache=await buscarScryfall(codigo,numero);
   dados[lista].push({codigo,numero,foil,nome:b.nome,preco:b.preco??null,
    ...(cache&&cache.categoria?{categoria:cache.categoria}:{})});return}
  const info=await buscarScryfall(codigo,numero);
@@ -254,7 +259,7 @@ function montarCsvLiga(itens){
    csvCampo("NM"),csvCampo("PT"),csvCampo(""),csvCampo(""),csvCampo(i.foil?"Foil":""),
    csvCampo(i.numero),csvCampo(i.categoria||"")].join(",")).join("\n");}
 $("exportar-liga").onclick=()=>baixar(lista+"-ligamagic.csv",
- montarCsvLiga(vendo?vendo[lista]:dados[lista]));
+ montarCsvLiga((vendo?vendo[lista]:dados[lista]).map(i=>({...i,categoria:categoriaDoItem(i)}))));
 
 // Ordenação e filtros da tabela (só exibição; não altera os dados salvos).
 let ordem={campo:"codigo",dir:1};
@@ -296,7 +301,7 @@ $("f-limpar").onclick=()=>{$("f-busca").value="";$("f-foil").value="todos";
 
 function render(){$("titulo").textContent=(vendo?"Arquivada: "+vendo.nome+" · feita por "+(lista==="diego"?"Diego":"Guilherme")+" · arquivada em "+vendo.data+" · ":"")+(lista==="diego"?"O que o Diego abriu":"O que o Guilherme abriu");
  $("aba-diego").classList.toggle("ativa",lista==="diego");$("aba-guilherme").classList.toggle("ativa",lista==="guilherme");
- const itens=(vendo?vendo[lista]:dados[lista]).map((i,idx)=>({...i,_idx:idx})),total=itens.reduce((s,i)=>s+(i.preco||0),0);
+ const itens=(vendo?vendo[lista]:dados[lista]).map((i,idx)=>({...i,categoria:categoriaDoItem(i),_idx:idx})),total=itens.reduce((s,i)=>s+(i.preco||0),0);
  const visiveis=ordenarEFiltrar(itens),totalVis=visiveis.reduce((s,i)=>s+(i.preco||0),0);
  $("total").textContent=itens.length+" cartas · total de referência R$ "+total.toFixed(2).replace(".",",")+(visiveis.length!==itens.length?" · mostrando "+visiveis.length+" (R$ "+totalVis.toFixed(2).replace(".",",")+")":"");
  $("lista").innerHTML=visiveis.map(i=>`<tr><td>${esc(i.codigo)}</td><td>${esc(i.numero)}</td><td>${i.imagem?`<img src="${esc(i.imagem)}" alt="">`:""}${esc(i.nome)}${i.categoria?`<span class="categoria">${esc(i.categoria)}</span>`:""}</td><td>${i.foil?"Foil":""}</td><td>${i.preco==null?"—":"R$ "+i.preco.toFixed(2).replace(".",",")}</td>${vendo?"<td></td>":`<td><button data-remover="${i._idx}">Remover</button></td>`}</tr>`).join("");
@@ -431,7 +436,7 @@ $("buscar-precos").onclick=async()=>{const link=$("link-colecao").value.trim();
    .filter(t=>/R\$/.test(t)).map(analisarLinha).filter(l=>l.preco!=null);
   let atualizadas=0,ambiguas=0;
   for(const listaNome of ["diego","guilherme"])for(const item of dados[listaNome]){
-   const resultado=escolherLinhaPreco(item,linhas);
+   const resultado=escolherLinhaPreco({...item,categoria:categoriaDoItem(item)},linhas);
    if(resultado.status==="ok"){item.preco=resultado.linha.preco;atualizadas++}
    else if(resultado.status==="ambiguo")ambiguas++;}
   render();
