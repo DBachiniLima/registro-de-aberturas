@@ -32,6 +32,31 @@ p{background:var(--surface);border-radius:var(--radius);box-shadow:0 1px 2px rgb
 .filtros input[type=number]{width:90px}
 th button{border:none;background:none;color:inherit;font-weight:700;min-height:0;padding:0;cursor:pointer}
 th button .dir{color:var(--accent)}
+
+@media(max-width:640px){
+body{padding:12px 12px 32px}
+h1{font-size:21px}h2{font-size:17px;overflow-wrap:anywhere}
+p{max-width:none;padding:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+p label{display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-width:0;max-width:100%}
+input,textarea,select{max-width:100%;min-width:0}
+textarea{flex:1 1 100%;width:100%}
+#link-colecao{flex:1 1 100%;width:100%}
+#previa{flex:1 1 100%}
+.aba{padding:10px 6px;font-size:14px}
+button{padding:8px 12px}
+.filtros{padding:12px}
+.filtros label{flex:1 1 140px}
+.filtros input,.filtros select{flex:1;min-width:0}
+.filtros input[type=number]{width:auto}
+table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+thead,tbody{display:table;width:100%;min-width:340px}
+td,th{padding:8px 6px;font-size:14px}
+td:nth-child(3){font-size:13px;overflow-wrap:anywhere}
+th button{font-size:13px;white-space:nowrap}
+td img{height:28px;margin-right:4px}
+button[data-remover]{padding:4px 2px}
+#arquivadas{flex:1 1 100%;width:100%}
+}
 </style></head>
 <body><h1>Registro de aberturas</h1>
 <div><button class="aba ativa" id="aba-diego">O que o Diego abriu</button> <button class="aba" id="aba-guilherme">O que o Guilherme abriu</button></div>
