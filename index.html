@@ -86,12 +86,13 @@ function previa(){const k=chave(),b=base[k],cache=dados.scryfall[k];
  previaTimer=setTimeout(async()=>{const info=await buscarScryfall(codigo,numero);
   if(chave()===k)mostrar(info);},350);}
 $("codigo").oninput=previa;$("numero").oninput=previa;
-async function salvar(){$("status").textContent="Salvando…";
- if(!WORKER_URL){$("status").textContent="Worker ainda não configurado: nada foi salvo no GitHub.";return}
- let senha=pedirSenha();if(!senha){$("status").textContent="Senha não informada: nada foi salvo.";return}
- const r=await fetch(WORKER_URL,{method:"POST",headers:{"Content-Type":"application/json","X-Senha":senha},body:JSON.stringify(dados)});
- if(r.status===401){sessionStorage.removeItem("senha");$("status").textContent="Senha errada: nada foi salvo. Tente de novo e informe a senha.";return}
- $("status").textContent=r.ok?"Salvo no GitHub.":"Erro ao salvar ("+r.status+").";}
+async function salvar(payload){$("status").textContent="Salvando…";
+ if(!WORKER_URL){$("status").textContent="Worker ainda não configurado: nada foi salvo no GitHub.";return false}
+ let senha=pedirSenha();if(!senha){$("status").textContent="Senha não informada: nada foi salvo.";return false}
+ try{const r=await fetch(WORKER_URL,{method:"POST",headers:{"Content-Type":"application/json","X-Senha":senha},body:JSON.stringify(payload||dados)});
+ if(r.status===401){sessionStorage.removeItem("senha");$("status").textContent="Senha errada: nada foi salvo. Tente de novo e informe a senha.";return false}
+ $("status").textContent=r.ok?"Salvo no GitHub.":"Erro ao salvar ("+r.status+"): nada foi alterado.";
+ return r.ok;}catch(e){$("status").textContent="Erro ao salvar: nada foi alterado.";return false}}
 async function adicionar(codigo,numero,foil){const b=base[codigo+" "+numero];
  if(b){dados[lista].push({codigo,numero,foil,nome:b.nome,preco:b.preco??null});return}
  const info=await buscarScryfall(codigo,numero);
@@ -122,12 +123,18 @@ $("aba-diego").onclick=()=>{lista="diego";render()};
 $("aba-guilherme").onclick=()=>{lista="guilherme";render()};
 
 $("arquivar").onclick=async()=>{if(vendo)return;
- if(!dados.diego.length&&!dados.guilherme.length){$("status").textContent="Listas atuais vazias, nada para arquivar.";return}
+ const autor=lista==="diego"?"Diego":"Guilherme";
+ if(!dados[lista].length){$("status").textContent="A lista do "+autor+" está vazia, nada para arquivar.";return}
  const hoje=new Date().toLocaleDateString("pt-BR");
- const nome=prompt("Nome da lista arquivada","Reality Fracture "+hoje);if(nome===null)return;
- if(!confirm("Arquivar as listas atuais e começar outra do zero?"))return;
- dados.arquivadas.push({nome:nome.trim()||("Arquivada "+hoje),data:hoje,autores:["Diego","Guilherme"],diego:dados.diego,guilherme:dados.guilherme});
- dados.diego=[];dados.guilherme=[];render();await salvar();};
+ const nome=prompt("Nome da lista arquivada do "+autor,"Reality Fracture "+hoje);if(nome===null)return;
+ if(!confirm("Arquivar só a lista do "+autor+" e começar outra do zero para ele? A outra lista fica intacta."))return;
+ const novo=JSON.parse(JSON.stringify(dados));
+ novo.arquivadas=novo.arquivadas||[];
+ const itens=novo[lista];
+ novo.arquivadas.push({nome:nome.trim()||("Arquivada "+hoje),data:hoje,autor,lista,itens,[lista]:itens});
+ novo[lista]=[];
+ if(await salvar(novo)){dados=novo;render();$("status").textContent="Lista do "+autor+" arquivada e salva no GitHub.";}
+ else{$("status").textContent="Arquivamento não salvou: nenhuma lista foi apagada.";render();}};
 $("buscar-precos").onclick=async()=>{const link=$("link-colecao").value.trim();
  if(!link){$("status").textContent="Cole o link da coleção da LigaMagic primeiro.";return}
  dados.linkColecao=link;$("status").textContent="Buscando preços na coleção…";

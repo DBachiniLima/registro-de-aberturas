@@ -39,25 +39,29 @@ function pedirSenha(){let senha=sessionStorage.getItem("senha");if(!senha){senha
 async function carregar(){if(!pedirSenha()){$("status").textContent="Senha não informada: listas não carregadas.";return}try{dados=await(await fetch("dados/listas.json")).json()}catch(e){}
  dados.arquivadas=dados.arquivadas||[];atualizar();render();}
 function atualizar(){$("arquivadas").innerHTML='<option value="">— nenhuma selecionada —</option>'+
- dados.arquivadas.map((a,i)=>`<option value="${i}">${a.nome} (${a.data})</option>`).join("");
+ dados.arquivadas.map((a,i)=>`<option value="${i}">${a.nome} — ${a.autor||(a.autores||[]).join(" e ")} (${a.data})</option>`).join("");
  if(!dados.arquivadas.length)$("status").textContent="Nenhuma lista arquivada ainda.";}
-async function salvar(){$("status").textContent="Salvando…";
+async function salvar(payload){$("status").textContent="Salvando…";
  let senha=pedirSenha();if(!senha){$("status").textContent="Senha não informada: nada foi salvo.";return false}
- const r=await fetch(WORKER_URL,{method:"POST",headers:{"Content-Type":"application/json","X-Senha":senha},body:JSON.stringify(dados)});
+ try{const r=await fetch(WORKER_URL,{method:"POST",headers:{"Content-Type":"application/json","X-Senha":senha},body:JSON.stringify(payload||dados)});
  if(r.status===401){sessionStorage.removeItem("senha");$("status").textContent="Senha errada: nada foi salvo. Tente de novo e informe a senha.";return false}
- $("status").textContent=r.ok?"Salvo no GitHub.":"Erro ao salvar ("+r.status+").";return r.ok;}
+ $("status").textContent=r.ok?"Salvo no GitHub.":"Erro ao salvar ("+r.status+"): nada foi alterado.";return r.ok;
+ }catch(e){$("status").textContent="Erro ao salvar: nada foi alterado.";return false}}
 function render(){$("aba-diego").classList.toggle("ativa",lista==="diego");$("aba-guilherme").classList.toggle("ativa",lista==="guilherme");
  if(!vendo){$("titulo").textContent="Selecione uma lista arquivada";$("total").textContent="";$("lista").innerHTML="";return}
- $("titulo").textContent="Arquivada: "+vendo.nome+" · feita por "+(lista==="diego"?"Diego":"Guilherme")+" · arquivada em "+vendo.data+" · "+(lista==="diego"?"O que o Diego abriu":"O que o Guilherme abriu");
- const itens=vendo[lista]||[],total=itens.reduce((s,i)=>s+(i.preco||0),0);
+ const autor=vendo.autor||(lista==="diego"?"Diego":"Guilherme");
+ $("titulo").textContent="Arquivada: "+vendo.nome+" · feita por "+autor+" · arquivada em "+vendo.data+" · O que o "+autor+" abriu";
+ const itens=vendo.itens||vendo[lista]||[],total=itens.reduce((s,i)=>s+(i.preco||0),0);
  $("total").textContent=itens.length+" cartas · total de referência R$ "+total.toFixed(2).replace(".",",");
  $("lista").innerHTML=itens.map(i=>`<tr><td>${i.codigo}</td><td>${i.numero}</td><td>${i.nome}</td><td>${i.foil?"Foil":""}</td><td>${i.preco==null?"—":"R$ "+i.preco.toFixed(2).replace(".",",")}</td></tr>`).join("");}
 $("aba-diego").onclick=()=>{lista="diego";render()};
 $("aba-guilherme").onclick=()=>{lista="guilherme";render()};
-$("ver").onclick=()=>{const i=$("arquivadas").value;if(i==="")return;vendo=dados.arquivadas[+i];render();};
+$("ver").onclick=()=>{const i=$("arquivadas").value;if(i==="")return;vendo=dados.arquivadas[+i];if(vendo.lista)lista=vendo.lista;render();};
 $("excluir").onclick=async()=>{const i=$("arquivadas").value;if(i==="")return;
  const a=dados.arquivadas[+i];
  if(!confirm("Excluir a lista arquivada \""+a.nome+"\" ("+a.data+")? Isso não tem volta."))return;
- dados.arquivadas.splice(+i,1);vendo=null;atualizar();render();await salvar();};
+ const novo=JSON.parse(JSON.stringify(dados));novo.arquivadas.splice(+i,1);
+ if(await salvar(novo)){dados=novo;vendo=null;atualizar();render();}
+ else{$("status").textContent="Exclusão não salvou: a lista arquivada continua aí.";}};
 carregar();
 </script></body></html>
