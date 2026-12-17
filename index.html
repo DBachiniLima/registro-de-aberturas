@@ -1,0 +1,52 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Registro de aberturas</title>
+<style>body{font-family:system-ui;margin:16px;max-width:900px}button,input,textarea{font-size:16px;padding:8px}table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid #ccc;padding:6px;text-align:left}.aba.ativa{font-weight:bold}</style></head>
+<body><h1>Registro de aberturas</h1>
+<div><button class="aba ativa" id="aba-diego">O que o Diego abriu</button> <button class="aba" id="aba-guilherme">O que o Guilherme abriu</button></div>
+<p><label>Código <input id="codigo" list="codigos" value="FRA" size="8"></label><datalist id="codigos"></datalist>
+<label>Número <input id="numero" size="8"></label> <span id="previa"></span>
+<label><input type="checkbox" id="foil"> Foil</label> <button id="adicionar">Adicionar</button></p>
+<p><textarea id="bulk" rows="3" cols="50" placeholder="Vários números: 41 42 45-48"></textarea> <button id="adicionar-varios">Adicionar vários</button></p>
+<p><button id="exportar-archidekt">Exportar Archidekt</button> <button id="exportar-liga">Exportar LigaMagic</button> <span id="status"></span></p>
+<h2 id="titulo"></h2><p id="total"></p><table><thead><tr><th>Código</th><th>Número</th><th>Nome</th><th>Foil</th><th>Preço ref.</th><th></th></tr></thead><tbody id="lista"></tbody></table>
+<script>
+const WORKER_URL=""; // preencher com a URL do Worker após criar (ver README)
+let lista="diego", dados={diego:[],guilherme:[]}, base={};
+const $=id=>document.getElementById(id);
+async function carregar(){base=await(await fetch("dados/base-precos.json")).json();
+ try{dados=await(await fetch("dados/listas.json")).json()}catch(e){}
+ const cods=[...new Set(Object.keys(base).map(k=>k.split(" ")[0]))];
+ $("codigos").innerHTML=cods.map(c=>`<option value="${c}">`).join("");render();}
+function chave(){return $("codigo").value.trim().toUpperCase()+" "+$("numero").value.trim()}
+function previa(){const b=base[chave()];$("previa").textContent=b?b.nome:"";}
+$("codigo").oninput=previa;$("numero").oninput=previa;
+async function salvar(){$("status").textContent="Salvando…";
+ if(!WORKER_URL){$("status").textContent="Worker ainda não configurado: nada foi salvo no GitHub.";return}
+ let senha=sessionStorage.getItem("senha");if(!senha){senha=prompt("Senha de acesso");sessionStorage.setItem("senha",senha)}
+ const r=await fetch(WORKER_URL,{method:"POST",headers:{"Content-Type":"application/json","X-Senha":senha},body:JSON.stringify(dados)});
+ $("status").textContent=r.ok?"Salvo no GitHub.":"Erro ao salvar ("+r.status+").";}
+function adicionar(codigo,numero,foil){const b=base[codigo+" "+numero]||{};
+ dados[lista].push({codigo,numero,foil,nome:b.nome||"",preco:b.preco??null});}
+$("adicionar").onclick=async()=>{if(!$("numero").value.trim())return;
+ adicionar($("codigo").value.trim().toUpperCase(),$("numero").value.trim(),$("foil").checked);
+ $("numero").value="";previa();render();await salvar();};
+$("adicionar-varios").onclick=async()=>{const toks=$("bulk").value.split(/[\s,;]+/).filter(Boolean);
+ for(const t of toks){const m=t.match(/^(\d+)-(\d+)$/);
+  if(m)for(let n=+m[1];n<=+m[2];n++)adicionar($("codigo").value.trim().toUpperCase(),String(n),$("foil").checked);
+  else adicionar($("codigo").value.trim().toUpperCase(),t,$("foil").checked);}
+ $("bulk").value="";render();await salvar();};
+function baixar(nome,texto){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([texto]));a.download=nome;a.click()}
+$("exportar-archidekt").onclick=()=>baixar(lista+"-archidekt.txt",
+ dados[lista].map(i=>`1x ${i.nome} (${i.codigo}) ${i.numero}${i.foil?" *F*":""}`).join("\n"));
+$("exportar-liga").onclick=()=>baixar(lista+"-ligamagic.csv",
+ "Edicao (PTBR),Edicao (EN),Edicao (Sigla),Card (PT),Card (EN),Quantidade,Qualidade,Idioma,Raridade,Cor,Extras,Card #,Comentario\n"+
+ dados[lista].map(i=>`"","","${i.codigo}","","${i.nome}",1,"NM","PT","","","${i.foil?"Foil":""}","${i.numero}",""`).join("\n"));
+function render(){$("titulo").textContent=lista==="diego"?"O que o Diego abriu":"O que o Guilherme abriu";
+ $("aba-diego").classList.toggle("ativa",lista==="diego");$("aba-guilherme").classList.toggle("ativa",lista==="guilherme");
+ const itens=dados[lista],total=itens.reduce((s,i)=>s+(i.preco||0),0);
+ $("total").textContent=itens.length+" cartas · total de referência R$ "+total.toFixed(2).replace(".",",");
+ $("lista").innerHTML=itens.map((i,idx)=>`<tr><td>${i.codigo}</td><td>${i.numero}</td><td>${i.nome}</td><td>${i.foil?"Foil":""}</td><td>${i.preco==null?"—":"R$ "+i.preco.toFixed(2).replace(".",",")}</td><td><button data-remover="${idx}">Remover</button></td></tr>`).join("");
+ document.querySelectorAll("[data-remover]").forEach(b=>b.onclick=async()=>{dados[lista].splice(+b.dataset.remover,1);render();await salvar();});}
+$("aba-diego").onclick=()=>{lista="diego";render()};
+$("aba-guilherme").onclick=()=>{lista="guilherme";render()};
+carregar();
+</script></body></html>
