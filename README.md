@@ -5,6 +5,12 @@ Página compartilhável das cartas abertas (Diego e Guilherme), igual ao espaço
 TKFRC, SLD…), número, foil, nome e preço de referência da LigaMagic,
 adicionar vários, remover, exportar Archidekt e LigaMagic.
 
+Coleção nova: a página busca a identificação da carta (nome, raridade,
+cores, imagem) na API pública do Scryfall por código/número e guarda o
+resultado em `dados.scryfall` dentro de `dados/listas.json`, para não
+buscar de novo. Preço continua sendo o da LigaMagic, pela coleção
+adicionada pelo link.
+
 ## Arquitetura (sem token no cliente)
 
 - **GitHub Pages** serve `index.html` + `dados/base-precos.json` (576 itens

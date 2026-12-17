@@ -22,6 +22,8 @@ td,th{border-bottom:1px solid var(--border);padding:12px 16px;text-align:left}
 td:nth-child(3){color:var(--dim);font-size:14px}
 button[data-remover]{border:none;background:none;color:var(--danger);font-size:14px;min-height:0;padding:4px 8px}
 #status{color:var(--dim)}
+#previa img{height:64px;border-radius:6px;vertical-align:middle;margin-right:8px}
+td img{height:40px;border-radius:4px;vertical-align:middle;margin-right:8px}
 p{background:var(--surface);border-radius:var(--radius);box-shadow:0 1px 2px rgba(0,0,0,.05);padding:16px;max-width:576px;margin:16px auto}
 #total{background:none;box-shadow:none;max-width:none;padding:0}
 </style></head>
@@ -42,11 +44,47 @@ const $=id=>document.getElementById(id);
 function pedirSenha(){let senha=sessionStorage.getItem("senha");if(!senha){senha=prompt("Senha de acesso");if(senha)sessionStorage.setItem("senha",senha)}return senha}
 async function carregar(){if(!pedirSenha()){$("status").textContent="Senha não informada: listas não carregadas.";return}base=await(await fetch("dados/base-precos.json")).json();
  try{dados=await(await fetch("dados/listas.json")).json()}catch(e){}
- dados.arquivadas=dados.arquivadas||[];if(dados.linkColecao)$("link-colecao").value=dados.linkColecao;
- const cods=[...new Set(Object.keys(base).map(k=>k.split(" ")[0]))];
- $("codigos").innerHTML=cods.map(c=>`<option value="${c}">`).join("");render();}
+ dados.arquivadas=dados.arquivadas||[];dados.scryfall=dados.scryfall||{};if(dados.linkColecao)$("link-colecao").value=dados.linkColecao;
+ const cods=new Set(Object.keys(base).map(k=>k.split(" ")[0]));
+ const desenharCods=()=>{$("codigos").innerHTML=[...cods].sort().map(c=>`<option value="${c}">`).join("")};
+ desenharCods();render();
+ // Códigos de conjuntos novos vêm do Scryfall, para coleção nova já aparecer nas sugestões.
+ try{const cache=JSON.parse(localStorage.getItem("conjuntos-scryfall")||"null");
+  if(cache&&Date.now()-cache.quando<7*864e5){cache.codigos.forEach(c=>cods.add(c));desenharCods()}
+  else{const r=await fetch("https://api.scryfall.com/sets",{headers:{Accept:"application/json"}});
+   if(r.ok){const conjuntos=(await r.json()).data.map(x=>x.code.toUpperCase());
+    conjuntos.forEach(c=>cods.add(c));desenharCods();
+    localStorage.setItem("conjuntos-scryfall",JSON.stringify({quando:Date.now(),codigos:conjuntos}))}}
+ }catch(e){}}
 function chave(){return $("codigo").value.trim().toUpperCase()+" "+$("numero").value.trim()}
-function previa(){const b=base[chave()];$("previa").textContent=b?b.nome:"";}
+// Scryfall identifica a carta (nome, raridade, cores, imagem) de coleção nova;
+// preço continua vindo da LigaMagic. Resultado fica em dados.scryfall, salvo no GitHub junto das listas.
+const buscando={};
+async function buscarScryfall(codigo,numero){
+ const k=codigo+" "+numero;
+ if(dados.scryfall[k])return dados.scryfall[k];
+ if(buscando[k])return buscando[k];
+ buscando[k]=(async()=>{
+  try{const r=await fetch("https://api.scryfall.com/cards/"+encodeURIComponent(codigo.toLowerCase())+"/"+encodeURIComponent(numero),{headers:{Accept:"application/json"}});
+   if(!r.ok)return null;
+   const c=await r.json();
+   const img=(c.image_uris||(c.card_faces&&c.card_faces[0].image_uris)||{}).small||"";
+   const info={nome:c.name,raridade:c.rarity||"",cores:(c.colors||c.color_identity||[]).join(""),conjunto:c.set_name||"",imagem:img};
+   dados.scryfall[k]=info;return info;
+  }catch(e){return null}finally{delete buscando[k]}
+ })();
+ return buscando[k];}
+let previaTimer=null;
+function previa(){const k=chave(),b=base[k],cache=dados.scryfall[k];
+ const mostrar=info=>{$("previa").innerHTML=info?((info.imagem?`<img src="${info.imagem}" alt="">`:"")+info.nome+(info.raridade?" · "+info.raridade:"")):""};
+ if(b){$("previa").textContent=b.nome;return}
+ if(cache){mostrar(cache);return}
+ $("previa").textContent="";
+ clearTimeout(previaTimer);
+ const [codigo,numero]=k.split(" ");
+ if(!codigo||!numero)return;
+ previaTimer=setTimeout(async()=>{const info=await buscarScryfall(codigo,numero);
+  if(chave()===k)mostrar(info);},350);}
 $("codigo").oninput=previa;$("numero").oninput=previa;
 async function salvar(){$("status").textContent="Salvando…";
  if(!WORKER_URL){$("status").textContent="Worker ainda não configurado: nada foi salvo no GitHub.";return}
@@ -54,15 +92,19 @@ async function salvar(){$("status").textContent="Salvando…";
  const r=await fetch(WORKER_URL,{method:"POST",headers:{"Content-Type":"application/json","X-Senha":senha},body:JSON.stringify(dados)});
  if(r.status===401){sessionStorage.removeItem("senha");$("status").textContent="Senha errada: nada foi salvo. Tente de novo e informe a senha.";return}
  $("status").textContent=r.ok?"Salvo no GitHub.":"Erro ao salvar ("+r.status+").";}
-function adicionar(codigo,numero,foil){const b=base[codigo+" "+numero]||{};
- dados[lista].push({codigo,numero,foil,nome:b.nome||"",preco:b.preco??null});}
+async function adicionar(codigo,numero,foil){const b=base[codigo+" "+numero];
+ if(b){dados[lista].push({codigo,numero,foil,nome:b.nome,preco:b.preco??null});return}
+ const info=await buscarScryfall(codigo,numero);
+ dados[lista].push({codigo,numero,foil,nome:info?info.nome:"",preco:null,
+  ...(info?{raridade:info.raridade,cores:info.cores,imagem:info.imagem}:{})});}
 $("adicionar").onclick=async()=>{if(vendo||!$("numero").value.trim())return;
- adicionar($("codigo").value.trim().toUpperCase(),$("numero").value.trim(),$("foil").checked);
+ await adicionar($("codigo").value.trim().toUpperCase(),$("numero").value.trim(),$("foil").checked);
  $("numero").value="";previa();render();await salvar();};
 $("adicionar-varios").onclick=async()=>{if(vendo)return;const toks=$("bulk").value.split(/[\s,;]+/).filter(Boolean);
+ $("status").textContent="Identificando cartas…";
  for(const t of toks){const m=t.match(/^(\d+)-(\d+)$/);
-  if(m)for(let n=+m[1];n<=+m[2];n++)adicionar($("codigo").value.trim().toUpperCase(),String(n),$("foil").checked);
-  else adicionar($("codigo").value.trim().toUpperCase(),t,$("foil").checked);}
+  if(m)for(let n=+m[1];n<=+m[2];n++)await adicionar($("codigo").value.trim().toUpperCase(),String(n),$("foil").checked);
+  else await adicionar($("codigo").value.trim().toUpperCase(),t,$("foil").checked);}
  $("bulk").value="";render();await salvar();};
 function baixar(nome,texto){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([texto]));a.download=nome;a.click()}
 $("exportar-archidekt").onclick=()=>baixar(lista+"-archidekt.txt",
@@ -74,7 +116,7 @@ function render(){$("titulo").textContent=(vendo?"Arquivada: "+vendo.nome+" · f
  $("aba-diego").classList.toggle("ativa",lista==="diego");$("aba-guilherme").classList.toggle("ativa",lista==="guilherme");
  const itens=vendo?vendo[lista]:dados[lista],total=itens.reduce((s,i)=>s+(i.preco||0),0);
  $("total").textContent=itens.length+" cartas · total de referência R$ "+total.toFixed(2).replace(".",",");
- $("lista").innerHTML=itens.map((i,idx)=>`<tr><td>${i.codigo}</td><td>${i.numero}</td><td>${i.nome}</td><td>${i.foil?"Foil":""}</td><td>${i.preco==null?"—":"R$ "+i.preco.toFixed(2).replace(".",",")}</td>${vendo?"<td></td>":`<td><button data-remover="${idx}">Remover</button></td>`}</tr>`).join("");
+ $("lista").innerHTML=itens.map((i,idx)=>`<tr><td>${i.codigo}</td><td>${i.numero}</td><td>${i.imagem?`<img src="${i.imagem}" alt="">`:""}${i.nome}</td><td>${i.foil?"Foil":""}</td><td>${i.preco==null?"—":"R$ "+i.preco.toFixed(2).replace(".",",")}</td>${vendo?"<td></td>":`<td><button data-remover="${idx}">Remover</button></td>`}</tr>`).join("");
  document.querySelectorAll("[data-remover]").forEach(b=>b.onclick=async()=>{dados[lista].splice(+b.dataset.remover,1);render();await salvar();});}
 $("aba-diego").onclick=()=>{lista="diego";render()};
 $("aba-guilherme").onclick=()=>{lista="guilherme";render()};
