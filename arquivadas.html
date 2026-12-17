@@ -24,13 +24,24 @@ button[data-remover]{border:none;background:none;color:var(--danger);font-size:1
 #status{color:var(--dim)}
 p{background:var(--surface);border-radius:var(--radius);box-shadow:0 1px 2px rgba(0,0,0,.05);padding:16px;max-width:576px;margin:16px auto}
 #total{background:none;box-shadow:none;max-width:none;padding:0}
+
+.filtros{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--surface);border-radius:var(--radius);box-shadow:0 1px 2px rgba(0,0,0,.05);padding:12px 16px;margin:16px 0}
+.filtros label{display:flex;gap:6px;align-items:center;color:var(--dim);font-size:14px}
+.filtros input[type=number]{width:90px}
+th button{border:none;background:none;color:inherit;font-weight:700;min-height:0;padding:0;cursor:pointer}
+th button .dir{color:var(--accent)}
 </style></head>
 <body><h1>Listas arquivadas</h1>
 <p><a href="index.html">Voltar à lista atual</a> <span id="status"></span></p>
 <p><label>Lista arquivada <select id="arquivadas"><option value="">— nenhuma selecionada —</option></select></label>
 <button id="ver">Ver arquivada</button> <button id="excluir">Excluir arquivada</button></p>
 <div><button class="aba ativa" id="aba-diego">O que o Diego abriu</button> <button class="aba" id="aba-guilherme">O que o Guilherme abriu</button></div>
-<h2 id="titulo"></h2><p id="total"></p><table><thead><tr><th>Código</th><th>Número</th><th>Nome</th><th>Foil</th><th>Preço ref.</th></tr></thead><tbody id="lista"></tbody></table>
+<h2 id="titulo"></h2><p id="total"></p><div class="filtros"><label>Buscar <input id="f-busca" type="search" placeholder="nome ou código" size="18"></label>
+<label>Foil <select id="f-foil"><option value="todos">Todos</option><option value="foil">Só foil</option><option value="nao-foil">Só não foil</option></select></label>
+<label>Preço de <input id="f-preco-min" type="number" min="0" step="0.01" placeholder="mín."></label>
+<label>até <input id="f-preco-max" type="number" min="0" step="0.01" placeholder="máx."></label>
+<button id="f-limpar" type="button">Limpar filtros</button></div>
+<table><thead><tr><th><button type="button" data-ordenar="codigo">Código <span class="dir" data-dir="codigo"></span></button></th><th><button type="button" data-ordenar="numero">Número <span class="dir" data-dir="numero"></span></button></th><th><button type="button" data-ordenar="nome">Nome <span class="dir" data-dir="nome"></span></button></th><th><button type="button" data-ordenar="foil">Foil <span class="dir" data-dir="foil"></span></button></th><th><button type="button" data-ordenar="preco">Preço ref. <span class="dir" data-dir="preco"></span></button></th></tr></thead><tbody id="lista"></tbody></table>
 <script>
 const WORKER_URL="https://registr-de-aberturas.dblenter.workers.dev/";
 let lista="diego", dados={diego:[],guilherme:[],arquivadas:[]}, vendo=null;
@@ -47,13 +58,54 @@ async function salvar(payload){$("status").textContent="Salvando…";
  if(r.status===401){sessionStorage.removeItem("senha");$("status").textContent="Senha errada: nada foi salvo. Tente de novo e informe a senha.";return false}
  $("status").textContent=r.ok?"Salvo no GitHub.":"Erro ao salvar ("+r.status+"): nada foi alterado.";return r.ok;
  }catch(e){$("status").textContent="Erro ao salvar: nada foi alterado.";return false}}
+
+// Ordenação e filtros da tabela (só exibição; não altera os dados salvos).
+let ordem={campo:"codigo",dir:1};
+const semAcento=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+function comparar(a,b,campo){
+ if(campo==="preco"){const pa=a.preco,pb=b.preco;
+  if(pa==null&&pb==null)return 0;if(pa==null)return 1;if(pb==null)return -1;
+  return (pa-pb)*ordem.dir;}
+ let r=0;
+ if(campo==="codigo")r=String(a.codigo).localeCompare(String(b.codigo));
+ else if(campo==="numero"){const na=parseFloat(a.numero),nb=parseFloat(b.numero);
+  r=(!isNaN(na)&&!isNaN(nb)&&na!==nb)?na-nb:String(a.numero).localeCompare(String(b.numero),undefined,{numeric:true});}
+ else if(campo==="nome")r=String(a.nome||"").localeCompare(String(b.nome||""),"pt-BR");
+ else if(campo==="foil")r=(a.foil?0:1)-(b.foil?0:1);
+ if(r)return r*ordem.dir;
+ r=String(a.codigo).localeCompare(String(b.codigo));if(r)return r;
+ const na=parseFloat(a.numero),nb=parseFloat(b.numero);
+ return(!isNaN(na)&&!isNaN(nb))?na-nb:String(a.numero).localeCompare(String(b.numero),undefined,{numeric:true});}
+function aplicarFiltros(itens){
+ const busca=semAcento($("f-busca").value.trim()),foil=$("f-foil").value;
+ const min=$("f-preco-min").value===""?null:parseFloat($("f-preco-min").value);
+ const max=$("f-preco-max").value===""?null:parseFloat($("f-preco-max").value);
+ return itens.filter(i=>{
+  if(busca&&!semAcento(i.nome+" "+i.codigo+" "+i.numero).includes(busca))return false;
+  if(foil==="foil"&&!i.foil)return false;
+  if(foil==="nao-foil"&&i.foil)return false;
+  if(min!=null&&(i.preco==null||i.preco<min))return false;
+  if(max!=null&&(i.preco==null||i.preco>max))return false;
+  return true;});}
+function ordenarEFiltrar(itens){
+ document.querySelectorAll("[data-dir]").forEach(s=>s.textContent=s.dataset.dir===ordem.campo?(ordem.dir>0?"▲":"▼"):"");
+ return aplicarFiltros(itens).sort((a,b)=>comparar(a,b,ordem.campo));}
+document.querySelectorAll("[data-ordenar]").forEach(b=>b.onclick=()=>{
+ if(ordem.campo===b.dataset.ordenar)ordem.dir*=-1;
+ else ordem={campo:b.dataset.ordenar,dir:1};
+ render();});
+["f-busca","f-foil","f-preco-min","f-preco-max"].forEach(id=>$(id).oninput=render);
+$("f-limpar").onclick=()=>{$("f-busca").value="";$("f-foil").value="todos";
+ $("f-preco-min").value="";$("f-preco-max").value="";render();};
+
 function render(){$("aba-diego").classList.toggle("ativa",lista==="diego");$("aba-guilherme").classList.toggle("ativa",lista==="guilherme");
  if(!vendo){$("titulo").textContent="Selecione uma lista arquivada";$("total").textContent="";$("lista").innerHTML="";return}
  const autor=vendo.autor||(lista==="diego"?"Diego":"Guilherme");
  $("titulo").textContent="Arquivada: "+vendo.nome+" · feita por "+autor+" · arquivada em "+vendo.data+" · O que o "+autor+" abriu";
  const itens=vendo.itens||vendo[lista]||[],total=itens.reduce((s,i)=>s+(i.preco||0),0);
- $("total").textContent=itens.length+" cartas · total de referência R$ "+total.toFixed(2).replace(".",",");
- $("lista").innerHTML=itens.map(i=>`<tr><td>${i.codigo}</td><td>${i.numero}</td><td>${i.nome}</td><td>${i.foil?"Foil":""}</td><td>${i.preco==null?"—":"R$ "+i.preco.toFixed(2).replace(".",",")}</td></tr>`).join("");}
+ const visiveis=ordenarEFiltrar(itens),totalVis=visiveis.reduce((s,i)=>s+(i.preco||0),0);
+ $("total").textContent=itens.length+" cartas · total de referência R$ "+total.toFixed(2).replace(".",",")+(visiveis.length!==itens.length?" · mostrando "+visiveis.length+" (R$ "+totalVis.toFixed(2).replace(".",",")+")":"");
+ $("lista").innerHTML=visiveis.map(i=>`<tr><td>${i.codigo}</td><td>${i.numero}</td><td>${i.nome}</td><td>${i.foil?"Foil":""}</td><td>${i.preco==null?"—":"R$ "+i.preco.toFixed(2).replace(".",",")}</td></tr>`).join("");}
 $("aba-diego").onclick=()=>{lista="diego";render()};
 $("aba-guilherme").onclick=()=>{lista="guilherme";render()};
 $("ver").onclick=()=>{const i=$("arquivadas").value;if(i==="")return;vendo=dados.arquivadas[+i];if(vendo.lista)lista=vendo.lista;render();};
